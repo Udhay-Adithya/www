@@ -19,7 +19,7 @@ export default function Container({
 }: ContainerProps) {
     return (
         <div
-            className={`mx-auto w-full px-4 sm:px-6 ${SIZES[size]} ${className}`}
+            className={`mx-auto w-full px-4 ${SIZES[size]} ${className}`}
             {...props}
         >
             {children}

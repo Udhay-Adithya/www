@@ -1,10 +1,9 @@
-import Link from 'next/link';
-import { format } from 'date-fns';
 import Container from '@/components/layout/container';
-import PageHeader from '@/components/common/page-header';
+import { BlurFade } from '@/components/common/blur-fade';
+import { TechPillList } from '@/components/common/tech-icon-list';
 import JsonLd from '@/components/seo/json-ld';
+import { DATA } from '@/data/resume';
 import { pageMetadata } from '@/lib/seo';
-import { getAllWork } from '@/lib/server/content-index';
 import { collectionPageJsonLd } from '@/lib/structured-data';
 
 const DESCRIPTION =
@@ -16,75 +15,98 @@ export const metadata = pageMetadata({
     description: DESCRIPTION,
 });
 
-function formatRange(startDate?: string, endDate?: string): string {
-    if (!startDate) return '';
-    try {
-        const start = new Date(startDate);
-        const startFormatted = !isNaN(start.getTime())
-            ? format(start, 'MMM yyyy')
-            : startDate;
-        const end = endDate ? new Date(endDate) : null;
-        const endFormatted =
-            end && !isNaN(end.getTime())
-                ? format(end, 'MMM yyyy')
-                : endDate || 'Present';
-        return `${startFormatted} — ${endFormatted}`;
-    } catch {
-        return `${startDate} — ${endDate || 'Present'}`;
-    }
-}
-
 export default function WorkListPage() {
-    const workExperiences = getAllWork();
-
     return (
-        <main className="flex-1 py-12 sm:py-16">
+        <main className="flex-1 pb-16">
             <JsonLd
                 data={collectionPageJsonLd({
                     path: '/work',
                     name: 'Work',
                     description: DESCRIPTION,
-                    items: workExperiences.map((work) => ({
-                        name: `${work.role} at ${work.company}`,
-                        path: `/work/${work.slug}`,
+                    items: DATA.work.map((work) => ({
+                        name: `${work.title} at ${work.company}`,
+                        path: '/work',
                     })),
                 })}
             />
-            <Container size="default">
-                <PageHeader
-                    centered
-                    title="Work"
-                    subtitle="Roles, internships and open-source work."
-                />
+            <Container size="narrow" className="pt-8">
+                <section className="space-y-4">
+                    <div className="pb-8">
+                        <h1 className="text-2xl font-bold">Work Experience</h1>
+                        <p className="text-xs text-secondary md:text-base">
+                            My work experiences across different companies and
+                            roles.
+                        </p>
+                    </div>
 
-                <div className="flex flex-col border-t border-dashed border-border">
-                    {workExperiences.map((work) => (
-                        <Link
-                            key={work.slug}
-                            href={`/work/${work.slug}`}
-                            className="group flex flex-col gap-2 border-b border-dashed border-border px-1 py-5 transition-colors hover:bg-muted/20"
-                        >
-                            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                                <h2 className="text-lg font-semibold text-foreground transition-colors group-hover:text-muted-foreground">
-                                    {work.role} · {work.company}
-                                </h2>
-                                <span className="text-sm tabular-nums text-muted-foreground">
-                                    {formatRange(work.startDate, work.endDate)}
-                                </span>
-                            </div>
-                            {work.location && (
-                                <p className="text-xs text-muted-foreground">
-                                    {work.location}
-                                </p>
-                            )}
-                            {work.description && (
-                                <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                                    {work.description}
-                                </p>
-                            )}
-                        </Link>
-                    ))}
-                </div>
+                    <div className="flex flex-col gap-4">
+                        {DATA.work.map((work, index) => (
+                            <BlurFade
+                                key={work.company}
+                                delay={index * 0.05}
+                            >
+                                <article>
+                                    <div className="flex flex-row flex-nowrap items-start justify-between gap-3">
+                                        <div className="flex min-w-0 flex-1 flex-col">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <h3 className="text-lg font-bold">
+                                                    {work.company}
+                                                </h3>
+                                                {work.badges.length > 0 && (
+                                                    <div className="flex items-center gap-1 rounded-md border border-border bg-muted/50 px-2 py-1 text-xs">
+                                                        <span>{work.badges[0]}</span>
+                                                    </div>
+                                                )}
+                                            </div>
+                                            <p className="text-sm text-secondary">
+                                                {work.title}
+                                            </p>
+                                        </div>
+                                        <div className="flex min-w-[88px] shrink-0 flex-col text-right text-sm text-secondary md:min-w-[140px]">
+                                            <p>
+                                                {work.start} – {work.end}
+                                            </p>
+                                            <p>{work.location}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="mt-4 space-y-4 border-t border-border pt-4">
+                                        {work.technologies &&
+                                            work.technologies.length > 0 && (
+                                                <div>
+                                                    <h4 className="mb-2 text-sm font-semibold">
+                                                        Technologies &amp; Tools
+                                                    </h4>
+                                                    <TechPillList
+                                                        technologies={
+                                                            work.technologies
+                                                        }
+                                                    />
+                                                </div>
+                                            )}
+
+                                        <div>
+                                            <h4 className="mb-2 text-sm font-semibold">
+                                                What I&apos;ve done
+                                            </h4>
+                                            <ul className="flex flex-col gap-1 text-sm text-secondary">
+                                                {(
+                                                    work.highlights ?? [
+                                                        work.description,
+                                                    ]
+                                                ).map((line, idx) => (
+                                                    <li key={idx}>
+                                                        • {line}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </article>
+                            </BlurFade>
+                        ))}
+                    </div>
+                </section>
             </Container>
         </main>
     );

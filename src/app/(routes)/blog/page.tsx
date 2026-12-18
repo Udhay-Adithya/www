@@ -1,6 +1,5 @@
-import BlogListing, {
-    type BlogCardPost,
-} from '@/components/blog/blog-listing';
+import BlogListing from '@/components/blog/blog-listing';
+import type { BlogPostListItem } from '@/components/blog/blog-post-list';
 import Container from '@/components/layout/container';
 import JsonLd from '@/components/seo/json-ld';
 import { pageMetadata } from '@/lib/seo';
@@ -8,7 +7,7 @@ import { getAllBlogs } from '@/lib/server/content-index';
 import { collectionPageJsonLd } from '@/lib/structured-data';
 
 const DESCRIPTION =
-    'Notes on Flutter, Dart, app architecture, testing, caching and open source by Udhay Adithya.';
+    'Thoughts, tutorials and insights on engineering, Flutter, Dart and programming by Udhay Adithya.';
 
 export const metadata = pageMetadata({
     path: '/blog',
@@ -18,18 +17,16 @@ export const metadata = pageMetadata({
 
 export default function BlogsListPage() {
     const blogs = getAllBlogs().filter((blog) => blog.title);
-    const posts: BlogCardPost[] = blogs.map((blog) => ({
+    const posts: BlogPostListItem[] = blogs.map((blog) => ({
         slug: blog.slug!,
         title: blog.title,
         description: blog.description,
         date: blog.date,
         tags: blog.tags,
-        category: blog.category,
-        image: blog.image,
     }));
 
     return (
-        <main className="flex-1 py-12 sm:py-16">
+        <main className="flex-1 pb-16">
             <JsonLd
                 data={collectionPageJsonLd({
                     path: '/blog',
@@ -41,20 +38,18 @@ export default function BlogsListPage() {
                     })),
                 })}
             />
-            <Container size="default" className="space-y-8">
-                <div className="space-y-4 text-center">
-                    <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-                        Blogs
-                    </h1>
-                    <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-                        Thoughts, tutorials and notes on Flutter, Dart,
-                        architecture and open source.
-                    </p>
-                </div>
+            <Container size="narrow" className="pt-8">
+                <section className="space-y-4">
+                    <div className="pb-8">
+                        <h1 className="text-2xl font-bold">Blog</h1>
+                        <p className="text-xs text-secondary md:text-base">
+                            Thoughts, tutorials, and insights on engineering and
+                            programming.
+                        </p>
+                    </div>
 
-                <div className="border-t border-border" />
-
-                <BlogListing posts={posts} />
+                    <BlogListing posts={posts} />
+                </section>
             </Container>
         </main>
     );

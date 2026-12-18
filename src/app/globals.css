@@ -86,6 +86,10 @@
     --sidebar-ring: #737373;
 }
 
+.text-secondary {
+    color: #909092;
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;
@@ -168,27 +172,30 @@
 .blog-content h4,
 .blog-content h5,
 .blog-content h6 {
-    font-weight: 600;
-    line-height: 1.35;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    line-height: 1.25;
     letter-spacing: -0.01em;
     color: var(--foreground);
     scroll-margin-top: 6rem;
 }
 
 .blog-content h2 {
-    font-size: 1.35rem;
-    margin: 3.25rem 0 1rem;
+    font-size: 1.9rem;
+    margin: 3.5rem 0 1.1rem;
 }
 
 .blog-content h3 {
-    font-size: 1.125rem;
+    font-size: 1.4rem;
     margin: 2.5rem 0 0.85rem;
 }
 
 .blog-content h4,
 .blog-content h5,
 .blog-content h6 {
+    font-family: inherit;
     font-size: 1rem;
+    font-weight: 600;
     color: var(--muted-foreground);
     margin: 2rem 0 0.75rem;
 }
