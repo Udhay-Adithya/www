@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { format } from 'date-fns';
 import Link from 'next/link';
@@ -6,8 +7,32 @@ import { getAllProjects } from '@/lib/server/content-index';
 import { MoveUpRight } from 'lucide-react';
 import ArticleHeader from '@/components/common/article-header';
 import CoverImage from '@/components/common/cover-image';
+import JsonLd from '@/components/seo/json-ld';
+import { pageMetadata } from '@/lib/seo';
+import { projectJsonLd } from '@/lib/structured-data';
 
 type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { slug } = await params;
+    const project = getAllProjects().find((entry) => entry.slug === slug);
+
+    if (!project) {
+        return {
+            title: 'Project not found',
+            robots: { index: false, follow: false },
+        };
+    }
+
+    return pageMetadata({
+        path: `/projects/${slug}`,
+        title: project.title,
+        description:
+            project.description ??
+            `${project.title} — a project built by Udhay Adithya.`,
+        image: project.image,
+    });
+}
 
 export default async function ProjectPage({ params }: Props) {
     const { slug } = await params;
@@ -43,6 +68,20 @@ export default async function ProjectPage({ params }: Props) {
 
     return (
         <main className="flex-1 container-wide py-16">
+            <JsonLd
+                data={projectJsonLd({
+                    slug,
+                    title: project.frontmatter.title,
+                    description:
+                        project.frontmatter.description ??
+                        `${project.frontmatter.title} — a project built by Udhay Adithya.`,
+                    startDate: project.frontmatter.startDate,
+                    endDate: project.frontmatter.endDate,
+                    technologies: project.frontmatter.technologies,
+                    github: project.frontmatter.github,
+                    image: project.frontmatter.image,
+                })}
+            />
             <ArticleHeader
                 backHref="/projects"
                 backLabel="projects"

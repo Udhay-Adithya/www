@@ -1,4 +1,5 @@
 // src/app/(routes)/blog/[slug]/page.tsx
+import type { Metadata } from 'next';
 import { getBlogBySlug } from '@/lib/server/mdx';
 import { getAllBlogs } from '@/lib/server/content-index';
 import { notFound } from 'next/navigation';
@@ -6,13 +7,42 @@ import { format } from 'date-fns';
 import CoverImage from '@/components/common/cover-image';
 import TableOfContents from '@/components/blog/table-of-contents';
 import ArticleHeader from '@/components/common/article-header';
+import JsonLd from '@/components/seo/json-ld';
 import { extractHeadings } from '@/lib/server/headings';
+import { articleAuthors, pageMetadata, toIsoDate } from '@/lib/seo';
+import { blogPostingJsonLd } from '@/lib/structured-data';
 
 type Props = {
     params: Promise<{
         slug: string;
     }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { slug } = await params;
+    const blog = getAllBlogs().find((entry) => entry.slug === slug);
+
+    if (!blog) {
+        return {
+            title: 'Post not found',
+            robots: { index: false, follow: false },
+        };
+    }
+
+    return pageMetadata({
+        path: `/blog/${slug}`,
+        title: blog.title,
+        description:
+            blog.description ??
+            `Read ${blog.title} by Udhay Adithya — notes on Flutter, Dart and software development.`,
+        image: blog.image,
+        type: 'article',
+        publishedTime: toIsoDate(blog.date),
+        modifiedTime: toIsoDate(blog.updatedDate ?? blog.date),
+        tags: blog.tags,
+        authors: articleAuthors,
+    });
+}
 
 export default async function BlogPage({ params }: Props) {
     const { slug } = await params;
@@ -32,6 +62,18 @@ export default async function BlogPage({ params }: Props) {
         console.error("Error formatting date:", error);
     }
 
+    let formattedUpdatedDate: string | null = null;
+    if (blog.frontmatter.updatedDate) {
+        try {
+            const updatedObject = new Date(blog.frontmatter.updatedDate);
+            if (!isNaN(updatedObject.getTime())) {
+                formattedUpdatedDate = format(updatedObject, 'MMMM d, yyyy');
+            }
+        } catch (error) {
+            console.error("Error formatting updated date:", error);
+        }
+    }
+
     // Calculate reading time (rough estimate).
     // Only strip things that actually open like a tag: a bare < in code, as in
     // `if (value.length < 8)`, would otherwise swallow everything up to the
@@ -43,15 +85,39 @@ export default async function BlogPage({ params }: Props) {
 
     const title = blog.frontmatter.title.toLowerCase();
     const headings = extractHeadings(blog.rawContent ?? '');
+    const publishedIso = toIsoDate(blog.frontmatter.date) ?? blog.frontmatter.date;
+    const modifiedIso =
+        toIsoDate(blog.frontmatter.updatedDate ?? blog.frontmatter.date) ?? publishedIso;
+    const description =
+        blog.frontmatter.description ??
+        `Read ${blog.frontmatter.title} by Udhay Adithya — notes on Flutter, Dart and software development.`;
 
     return (
         <main className="flex-1 container-wide py-16">
+            <JsonLd
+                data={blogPostingJsonLd({
+                    slug,
+                    title: blog.frontmatter.title,
+                    description,
+                    datePublished: publishedIso,
+                    dateModified: modifiedIso,
+                    image: blog.frontmatter.image,
+                    keywords: blog.frontmatter.tags,
+                    category: blog.frontmatter.category,
+                    wordCount,
+                    readingTime,
+                })}
+            />
             <ArticleHeader
                 backHref="/blog"
                 backLabel="blogs"
-                meta={formattedDate}
+                meta={
+                    formattedUpdatedDate
+                        ? `${formattedDate} · updated ${formattedUpdatedDate}`
+                        : formattedDate
+                }
                 title={title}
-                subtitle={`${readingTime} min read`}
+                subtitle={`${readingTime} min read · by udhay adithya`}
             />
 
             <article className="article-column mt-24">

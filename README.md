@@ -48,12 +48,20 @@ against that map.
 ---
 id: "FT4C3Y"          # optional 6-char id, used as the url if set
 title: "Factory constructors in Dart"
-date: "2026-03-06"
-description: "..."     # optional
+date: "2026-03-06"    # published date, ISO YYYY-MM-DD
+updatedDate: "2026-03-10" # optional, only when the post is materially revised
+description: "..."     # optional; used for search and social descriptions
 tags: ["Dart"]         # optional
-image: "/cover.png"    # optional
+image: "/cover.png"    # optional; also used as the social image
 ---
 ```
+
+Page metadata, canonical URLs, Open Graph tags, JSON-LD, the sitemap,
+RSS feed and `llms.txt` are generated from the frontmatter and the
+content directory automatically. Adding an `.mdx` file is enough — no
+separate registration step. Just make sure `title`, `date` and a useful
+`description` are present, and set `updatedDate` when a post actually
+changes.
 
 **work** — `src/content/work/<slug>.mdx`
 
