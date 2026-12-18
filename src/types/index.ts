@@ -1,6 +1,8 @@
 export type BlogMeta = {
     title: string;
     date: string;
+    /** Set this when a post is materially updated; defaults to `date`. */
+    updatedDate?: string;
     id?: string; // 6-character alphanumeric identifier
     slug?: string;
     description?: string;

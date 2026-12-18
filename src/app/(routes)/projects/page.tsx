@@ -2,12 +2,35 @@ import { format } from 'date-fns';
 import { getAllProjects } from '@/lib/server/content-index';
 import SectionHeader from '@/components/common/section-header';
 import ListRow from '@/components/common/list-row';
+import JsonLd from '@/components/seo/json-ld';
+import { pageMetadata } from '@/lib/seo';
+import { collectionPageJsonLd } from '@/lib/structured-data';
+
+const DESCRIPTION =
+    'Open-source and personal projects built by Udhay Adithya, including the VIT-AP Student App and VIT-AP VTOP API.';
+
+export const metadata = pageMetadata({
+    path: '/projects',
+    title: 'Projects',
+    description: DESCRIPTION,
+});
 
 export default function ProjectsListPage() {
     const projects = getAllProjects();
 
     return (
         <div className="flex-1 container-wide py-16">
+            <JsonLd
+                data={collectionPageJsonLd({
+                    path: '/projects',
+                    name: 'Projects',
+                    description: DESCRIPTION,
+                    items: projects.map((project) => ({
+                        name: project.title ?? project.slug,
+                        path: `/projects/${project.slug}`,
+                    })),
+                })}
+            />
             <div className="md:flex">
                 <div className="md:w-1/3 md:pt-56">
                     <SectionHeader
