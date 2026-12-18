@@ -14,7 +14,7 @@ export const AUTHOR = {
     description:
         'Udhay Adithya is a Flutter developer and open-source contributor who builds mobile apps, backend systems and developer tools, and writes about Flutter, Dart and software architecture.',
     url: SITE_URL,
-    avatar: 'https://github.com/Udhay-Adithya.png',
+    avatar: 'https://udhay-adithya.me/avatar.png',
     email: 'udhayxd@gmail.com',
     sameAs: [
         'https://github.com/Udhay-Adithya',

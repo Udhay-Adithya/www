@@ -21,7 +21,7 @@ function FallbackTechIcon() {
     );
 }
 
-function TechIcon({ name }: { name: string }) {
+export function TechIcon({ name }: { name: string }) {
     const id = iconIdFor(name);
     const entry = id ? TECH_ICONS[id] : undefined;
 

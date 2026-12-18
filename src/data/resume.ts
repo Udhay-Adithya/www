@@ -80,9 +80,11 @@ export const DATA = {
     url: "https://udhay-adithya.me",
     location: "Amaravati, Andhra Pradesh, India",
     email: "udhayxd@gmail.com",
-    avatarUrl: "https://github.com/Udhay-Adithya.png",
+    // Replace public/avatar.png with your own picture.
+    avatarUrl: "/avatar.png",
     resumeUrl:
         "https://github.com/Udhay-Adithya/Udhay-Adithya/releases/latest/download/Adithya.Resume.pdf",
+    about: "I'm a Flutter developer and open-source contributor who loves building mobile apps, backend systems and developer tools that solve real problems. I'm currently studying Computer Science at VIT-AP and contributing to open source.",
     heroBio: {
         prefix: "Flutter developer and open-source contributor building",
         highlights: ["mobile apps", "backend systems", "developer tooling"],

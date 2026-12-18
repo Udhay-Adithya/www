@@ -1,38 +1,7 @@
-import { BlurFade, BlurFadeText } from '@/components/common/blur-fade';
+import Image from 'next/image';
+import Link from 'next/link';
+import SkillBadge from '@/components/common/skill-badge';
 import { DATA } from '@/data/resume';
-
-function GitHubIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-        </svg>
-    );
-}
-
-function LinkedInIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-        </svg>
-    );
-}
-
-function XIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.291 19.49h2.039L6.486 3.24H4.298l13.312 17.403Z" />
-        </svg>
-    );
-}
-
-function MailIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v.3l-9.06 5.66a1.75 1.75 0 0 1-1.88 0L2 6.8v-.3Z" />
-            <path d="M2 8.97v8.53A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5V8.97l-8.27 5.17a3.25 3.25 0 0 1-3.46 0L2 8.97Z" />
-        </svg>
-    );
-}
 
 function DocumentIcon() {
     return (
@@ -44,7 +13,7 @@ function DocumentIcon() {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="size-4 text-muted-foreground transition-colors group-hover:text-foreground"
+            className="size-4"
             aria-hidden="true"
         >
             <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
@@ -56,109 +25,121 @@ function DocumentIcon() {
     );
 }
 
-const SOCIALS = [
-    { name: 'GitHub', href: DATA.social.github.url, icon: <GitHubIcon /> },
-    { name: 'LinkedIn', href: DATA.social.linkedin.url, icon: <LinkedInIcon /> },
-    { name: 'X', href: DATA.social.x.url, icon: <XIcon /> },
-    { name: 'Email', href: DATA.social.email.url, icon: <MailIcon /> },
-];
+function XIcon() {
+    return (
+        <svg viewBox="0 0 256 256" fill="currentColor" className="size-5" aria-hidden="true">
+            <path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z" />
+        </svg>
+    );
+}
 
-const BLUR_FADE_DELAY = 0.04;
+function LinkedInIcon() {
+    return (
+        <svg viewBox="0 0 256 256" fill="currentColor" className="size-5" aria-hidden="true">
+            <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z" />
+        </svg>
+    );
+}
+
+function GitHubIcon() {
+    return (
+        <svg viewBox="0 0 256 256" fill="currentColor" className="size-5" aria-hidden="true">
+            <path d="M208.3,75.68A59.74,59.74,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58,58,0,0,0,208.3,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.76,41.76,0,0,1,200,104Z" />
+        </svg>
+    );
+}
+
+function MailIcon() {
+    return (
+        <svg viewBox="0 0 256 256" fill="currentColor" className="size-5" aria-hidden="true">
+            <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z" />
+        </svg>
+    );
+}
+
+const SOCIALS = [
+    { label: 'X', href: DATA.social.x.url, icon: <XIcon /> },
+    { label: 'LinkedIn', href: DATA.social.linkedin.url, icon: <LinkedInIcon /> },
+    { label: 'GitHub', href: DATA.social.github.url, icon: <GitHubIcon /> },
+    { label: 'Email', href: DATA.social.email.url, icon: <MailIcon /> },
+];
 
 export function Hero() {
     return (
-        <section id="hero">
-            <div className="mx-auto w-full max-w-2xl space-y-8">
-                <div className="flex flex-col justify-between gap-x-10 gap-y-6 md:flex-row">
-                    <div className="order-2 flex flex-col gap-2 md:order-1">
-                        <BlurFadeText
-                            delay={BLUR_FADE_DELAY}
-                            className="text-3xl font-semibold tracking-[-0.02em] sm:text-4xl lg:text-5xl"
-                            yOffset={8}
-                        >
-                            Hi, I&apos;m {DATA.firstName}
-                        </BlurFadeText>
-                        <BlurFadeText
-                            delay={BLUR_FADE_DELAY * 2}
-                            className="max-w-[600px] text-muted-foreground md:text-lg lg:text-xl"
-                            yOffset={8}
-                        >
-                            {DATA.heroBio.prefix}{' '}
-                            <strong className="font-semibold text-foreground">
-                                {DATA.heroBio.highlights[0]}
-                            </strong>
-                            ,{' '}
-                            <strong className="font-semibold text-foreground">
-                                {DATA.heroBio.highlights[1]}
-                            </strong>
-                            , and{' '}
-                            <strong className="font-semibold text-foreground">
-                                {DATA.heroBio.highlights[2]}
-                            </strong>
-                            . {DATA.heroBio.suffix}
-                        </BlurFadeText>
+        <section className="mx-auto max-w-4xl">
+            <Image
+                src={DATA.avatarUrl}
+                alt={DATA.name}
+                width={96}
+                height={96}
+                priority
+                className="size-24 rounded-full border border-border bg-yellow-300 object-cover"
+            />
 
-                        <BlurFade delay={BLUR_FADE_DELAY * 3} yOffset={8}>
-                            <div className="mt-3 flex flex-wrap items-center gap-2">
-                                <a
-                                    href={DATA.resumeUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group inline-flex h-9 w-fit items-center gap-2 rounded-lg border border-border bg-background px-3.5 text-sm font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                                >
-                                    <DocumentIcon />
-                                    Resume
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        className="size-3.5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M7 7h10v10" />
-                                        <path d="M7 17 17 7" />
-                                    </svg>
-                                </a>
+            <div className="mt-8 flex flex-col gap-2">
+                <h1 className="text-3xl font-bold leading-tight sm:text-4xl">
+                    Hi, I&apos;m {DATA.firstName} —{' '}
+                    <span className="text-secondary">
+                        Flutter developer &amp; open-source contributor.
+                    </span>
+                </h1>
 
-                                <ul className="flex flex-wrap gap-2">
-                                    {SOCIALS.map((social) => (
-                                        <li key={social.name}>
-                                            <a
-                                                href={social.href}
-                                                aria-label={social.name}
-                                                {...(social.href.startsWith('http')
-                                                    ? {
-                                                          target: '_blank',
-                                                          rel: 'noopener noreferrer',
-                                                      }
-                                                    : {})}
-                                                className="flex size-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground shadow-xs transition-colors duration-200 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&>svg]:size-4"
-                                            >
-                                                {social.icon}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </BlurFade>
-                    </div>
-
-                    <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-                        <span className="relative flex size-24 shrink-0 overflow-hidden rounded-full border bg-muted shadow-lg ring-4 ring-muted md:size-32">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                                src={DATA.avatarUrl}
-                                alt={DATA.name}
-                                className="aspect-square size-full object-cover"
-                            />
-                        </span>
-                    </BlurFade>
-                </div>
+                <p className="mt-4 text-base leading-8 whitespace-pre-wrap text-neutral-500 md:text-lg">
+                    I build mobile apps and backend systems with{' '}
+                    <SkillBadge name="Flutter" href="https://flutter.dev" />
+                    ,{' '}
+                    <SkillBadge name="Dart" href="https://dart.dev" />
+                    ,{' '}
+                    <SkillBadge name="Python" href="https://python.org" />
+                    ,{' '}
+                    <SkillBadge
+                        name="FastAPI"
+                        href="https://fastapi.tiangolo.com"
+                    />{' '}
+                    and{' '}
+                    <SkillBadge
+                        name="PostgreSQL"
+                        href="https://www.postgresql.org"
+                    />
+                    . With a focus on{' '}
+                    <b className="text-foreground">developer experience</b> and{' '}
+                    <b className="text-foreground">open source</b>. Currently
+                    studying Computer Science at VIT-AP.
+                </p>
             </div>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+                <Link
+                    href={DATA.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-inner-shadow inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-input/30 px-4 text-sm font-medium text-foreground transition-colors hover:bg-input/50"
+                >
+                    <DocumentIcon />
+                    Resume / CV
+                </Link>
+            </div>
+
+            <ul className="mt-8 flex items-center gap-3">
+                {SOCIALS.map((social) => (
+                    <li key={social.label}>
+                        <a
+                            href={social.href}
+                            aria-label={social.label}
+                            title={social.label}
+                            {...(social.href.startsWith('http')
+                                ? {
+                                      target: '_blank',
+                                      rel: 'noopener noreferrer',
+                                  }
+                                : {})}
+                            className="flex items-center gap-2 text-secondary transition-colors hover:text-foreground"
+                        >
+                            {social.icon}
+                        </a>
+                    </li>
+                ))}
+            </ul>
         </section>
     );
 }

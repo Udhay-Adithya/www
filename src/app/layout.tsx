@@ -18,11 +18,37 @@ import {
     SITE_URL,
 } from '@/lib/site';
 
-// Allo by Josh Puckett (SIL OFL 1.1, see fonts/allo/OFL.txt).
-const allo = localFont({
-    src: './fonts/allo/AlloVariableFriendly.woff2',
-    variable: '--font-allo',
-    weight: '100 900',
+const hanken = localFont({
+    src: [
+        {
+            path: './fonts/hanken/HankenGrotesk-Variable.ttf',
+            weight: '100 900',
+            style: 'normal',
+        },
+        {
+            path: './fonts/hanken/HankenGrotesk-Italic-Variable.ttf',
+            weight: '100 900',
+            style: 'italic',
+        },
+    ],
+    variable: '--font-hanken',
+    display: 'swap',
+});
+
+const instrument = localFont({
+    src: [
+        {
+            path: './fonts/instrument/InstrumentSerif-Regular.ttf',
+            weight: '400',
+            style: 'normal',
+        },
+        {
+            path: './fonts/instrument/InstrumentSerif-Italic.ttf',
+            weight: '400',
+            style: 'italic',
+        },
+    ],
+    variable: '--font-instrument',
     display: 'swap',
 });
 
@@ -117,7 +143,7 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`dark ${GeistSans.variable} ${GeistMono.variable} ${allo.variable}`}
+            className={`dark ${GeistSans.variable} ${GeistMono.variable} ${hanken.variable} ${instrument.variable}`}
             style={{ colorScheme: 'dark' }}
             suppressHydrationWarning
         >
@@ -130,7 +156,6 @@ export default function RootLayout({
                         squareSize={3}
                         gridGap={3}
                         maxOpacity={0.45}
-                        interactive
                         style={{
                             maskImage:
                                 'linear-gradient(to bottom, black, transparent)',

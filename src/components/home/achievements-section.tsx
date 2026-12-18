@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { BlurFade } from '@/components/common/blur-fade';
 import { DATA, type AchievementItem } from '@/data/resume';
 
 function TrophyIcon() {
@@ -152,14 +151,9 @@ function AchievementRow({ item }: { item: AchievementItem }) {
 export function AchievementsSection() {
     return (
         <div className="flex flex-col gap-y-4">
-            <BlurFade delay={0.36}>
-                <h2 className="text-xl font-bold">Achievements</h2>
-            </BlurFade>
             <div className="flex flex-col border-t border-dashed border-border">
-                {DATA.achievements.map((item, idx) => (
-                    <BlurFade key={item.title} delay={0.4 + idx * 0.05}>
-                        <AchievementRow item={item} />
-                    </BlurFade>
+                {DATA.achievements.map((item) => (
+                    <AchievementRow key={item.title} item={item} />
                 ))}
             </div>
 

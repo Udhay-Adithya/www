@@ -1,16 +1,19 @@
-import { BlurFade } from '@/components/common/blur-fade';
+import AboutSection from '@/components/home/about-section';
 import { AchievementsSection } from '@/components/home/achievements-section';
-import { ContactSection } from '@/components/home/contact-section';
+import FeaturedBlogSection, {
+    type FeaturedBlog,
+} from '@/components/home/blog-section';
 import { EducationSection } from '@/components/home/education-section';
-import { GitHubActivity } from '@/components/home/github-activity';
+import ExperienceSection from '@/components/home/experience-section';
+import ExploreSection from '@/components/home/explore-section';
+import GithubSection from '@/components/home/github-section';
 import { Hero } from '@/components/home/hero';
 import { ProjectsSection } from '@/components/home/projects-section';
-import { SectionIndex } from '@/components/home/section-index';
-import { SkillsSection } from '@/components/home/skills-section';
-import { WorkSection } from '@/components/home/work-section';
 import Container from '@/components/layout/container';
 import JsonLd from '@/components/seo/json-ld';
+import SectionHeading from '@/components/common/section-heading';
 import { pageMetadata } from '@/lib/seo';
+import { getAllBlogs } from '@/lib/server/content-index';
 import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/site';
 import { profilePageJsonLd } from '@/lib/structured-data';
 
@@ -24,68 +27,50 @@ export const metadata = pageMetadata({
 });
 
 export default function Home() {
+    const featuredPosts: FeaturedBlog[] = getAllBlogs()
+        .filter((blog) => blog.title)
+        .slice(0, 2)
+        .map((blog) => ({
+            slug: blog.slug!,
+            title: blog.title,
+            description: blog.description,
+            date: blog.date,
+            tags: blog.tags,
+            image: blog.image,
+        }));
+
     return (
-        <main className="relative flex min-h-dvh flex-col gap-14 py-12 sm:py-20">
+        <main className="flex-1 py-16">
             <JsonLd data={profilePageJsonLd()} />
-            <Container size="narrow" className="relative flex flex-col gap-14">
-                <SectionIndex />
+            <Container
+                size="narrow"
+                className="animate-fade-in-blur space-y-20"
+            >
                 <Hero />
+                <ExperienceSection />
+                <ProjectsSection />
+                <AboutSection />
+                <GithubSection />
+                <FeaturedBlogSection posts={featuredPosts} />
 
-                <section id="work">
-                    <div className="flex min-h-0 flex-col gap-y-4">
-                        <BlurFade delay={0.2}>
-                            <h2 className="text-xl font-bold">Experience</h2>
-                        </BlurFade>
-                        <BlurFade delay={0.24}>
-                            <WorkSection />
-                        </BlurFade>
+                <section>
+                    <SectionHeading
+                        subHeading="Milestones"
+                        heading="Achievements"
+                    />
+                    <div className="mt-8">
+                        <AchievementsSection />
                     </div>
                 </section>
 
-                <section id="achievements">
-                    <AchievementsSection />
-                </section>
-
-                <section id="projects">
-                    <ProjectsSection />
-                </section>
-
-                <section id="github-activity">
-                    <div className="flex min-h-0 flex-col gap-y-4">
-                        <BlurFade delay={0.48}>
-                            <h2 className="text-xl font-bold">
-                                GitHub Activity
-                            </h2>
-                        </BlurFade>
-                        <BlurFade delay={0.52}>
-                            <GitHubActivity />
-                        </BlurFade>
+                <section>
+                    <SectionHeading subHeading="Academics" heading="Education" />
+                    <div className="mt-8">
+                        <EducationSection />
                     </div>
                 </section>
 
-                <section id="skills">
-                    <div className="flex min-h-0 flex-col gap-y-4">
-                        <BlurFade delay={0.36}>
-                            <h2 className="text-xl font-bold">Skills</h2>
-                        </BlurFade>
-                        <SkillsSection />
-                    </div>
-                </section>
-
-                <section id="education">
-                    <div className="flex min-h-0 flex-col gap-y-4">
-                        <BlurFade delay={0.28}>
-                            <h2 className="text-xl font-bold">Education</h2>
-                        </BlurFade>
-                        <BlurFade delay={0.32}>
-                            <EducationSection />
-                        </BlurFade>
-                    </div>
-                </section>
-
-                <section id="contact">
-                    <ContactSection />
-                </section>
+                <ExploreSection />
             </Container>
         </main>
     );
