@@ -5,6 +5,7 @@ import { BlogMeta } from '@/types';
 import { mdxOptions, mdxComponents } from './mdx-options';
 import matter from 'gray-matter';
 import type React from 'react';
+import { slugifyTitle } from '@/lib/slug';
 
 const BLOG_PATH = path.join(process.cwd(), 'src/content/blog');
 
@@ -19,8 +20,14 @@ export async function getBlogBySlug(slug: string): Promise<{ content: React.Reac
         const raw = fs.readFileSync(path.join(BLOG_PATH, file), 'utf8');
         const { data } = matter(raw);
 
-        // Check if the slug matches either the ID or the filename
-        if (data.id === slug || file.replace(/\.mdx$/, '') === slug) {
+        // Match the readable title slug, the old id or the filename so
+        // legacy links still resolve while callers redirect to the slug.
+        const canonicalSlug = slugifyTitle(data.title ?? '');
+        if (
+            canonicalSlug === slug ||
+            data.id === slug ||
+            file.replace(/\.mdx$/, '') === slug
+        ) {
             targetFile = file;
             break;
         }
@@ -43,7 +50,7 @@ export async function getBlogBySlug(slug: string): Promise<{ content: React.Reac
     return {
         content,
         frontmatter,
-        slug,
+        slug: slugifyTitle(frontmatter.title),
         rawContent: rawContentWithoutFrontmatter,
     };
 }

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { BlogMeta, ProjectMeta, WorkMeta } from '@/types';
+import { slugifyTitle } from '@/lib/slug';
 
 /**
  * Frontmatter-only listings.
@@ -33,8 +34,9 @@ function byDateDesc(a?: string, b?: string) {
 
 export function getAllBlogs(): BlogMeta[] {
     return readMeta<BlogMeta>(BLOG_PATH, (file, data) =>
-        // Use ID if available, otherwise fallback to filename
-        data.id || file.replace(/\.mdx$/, '')
+        // Readable title-based slugs are better for search and AI engines.
+        // The old short id is kept on the metadata for redirects.
+        slugifyTitle(data.title) || file.replace(/\.mdx$/, '')
     ).sort((a, b) => byDateDesc(a.date, b.date));
 }
 

@@ -1,16 +1,17 @@
-import ArticleHeader from '@/components/common/article-header';
+import Container from '@/components/layout/container';
+import PageHeader from '@/components/common/page-header';
 
 export default function NotFound() {
     return (
-        <main className="flex-1 container-wide py-16">
-            <ArticleHeader
-                backHref="/blog"
-                backLabel="blogs"
-                title="nothing here"
-            />
-            <div className="article-column mt-24 text-muted-foreground">
-                the post you&rsquo;re looking for doesn&rsquo;t exist or was moved.
-            </div>
+        <main className="flex-1 py-12 sm:py-16">
+            <Container size="default">
+                <PageHeader
+                    backHref="/blog"
+                    backLabel="Back to Blog"
+                    title="Post not found"
+                    subtitle="The post you're looking for doesn't exist or was moved."
+                />
+            </Container>
         </main>
     );
 }

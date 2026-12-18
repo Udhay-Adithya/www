@@ -1,0 +1,19 @@
+---
+title: "ChefAI"
+description: "A constraint-aware recipe search backend using hybrid retrieval, reranking and default-deny dietary safety checks."
+startDate: "2025-01-01"
+technologies: ["Python", "FastAPI", "Qdrant", "ModernBERT", "Modal", "ONNX"]
+---
+
+## Overview
+ChefAI is a constraint-aware recipe search backend for finding recipes that can actually be made with what is available, while respecting dietary and allergen constraints.
+
+## Key Features
+- **Hybrid Retrieval**: Uses 3-branch Reciprocal Rank Fusion with branch-level filtering.
+- **Safety by Default**: Default-deny allergen and dietary safety checks.
+- **Cross-Encoder Reranking**: Fine-tuned a 150M-parameter ModernBERT cross-encoder on 260K synthetic pantry-feasibility pairs via Modal.
+- **Deployable Models**: Published ONNX weights to Hugging Face.
+
+## Results
+- Improved Top-1 makeable accuracy from 92.2% to 99.9%.
+- Increased end-to-end makeable@10 by 10.6%, outperforming off-the-shelf MS MARCO reranking.

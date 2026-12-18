@@ -16,7 +16,7 @@ export default function Callout({ label, children }: CalloutProps) {
     return (
         <aside className="my-10 border-l border-border pl-6">
             {label && (
-                <p className="font-petemoss-text mb-1 text-xl text-muted-foreground">
+                <p className="mb-1 text-lg font-medium italic text-muted-foreground">
                     {label}
                 </p>
             )}

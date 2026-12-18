@@ -4,6 +4,7 @@ import { getImageMeta, isLocalImage } from '@/lib/server/image-meta';
 type CoverImageProps = {
     src: string;
     alt: string;
+    className?: string;
 };
 
 // The reading column is 620px, and a cover sits inside it
@@ -20,7 +21,11 @@ const SIZES = '(min-width: 768px) 620px, 100vw';
  * Falls back to a fixed video-ratio crop when the dimensions cannot be read,
  * which is the only case where there is nothing to reserve space with.
  */
-export default async function CoverImage({ src, alt }: CoverImageProps) {
+export default async function CoverImage({
+    src,
+    alt,
+    className = 'mb-16 h-auto w-full',
+}: CoverImageProps) {
     const meta = isLocalImage(src) ? await getImageMeta(src) : null;
 
     if (!meta) {
@@ -45,7 +50,7 @@ export default async function CoverImage({ src, alt }: CoverImageProps) {
             width={meta.width}
             height={meta.height}
             sizes={SIZES}
-            className="mb-16 h-auto w-full"
+            className={className}
             priority
         />
     );

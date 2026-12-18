@@ -1,9 +1,10 @@
-import { getAllBlogs } from '@/lib/server/content-index';
-import { format } from 'date-fns';
-import SectionHeader from '@/components/common/section-header';
-import ListRow from '@/components/common/list-row';
+import BlogListing, {
+    type BlogCardPost,
+} from '@/components/blog/blog-listing';
+import Container from '@/components/layout/container';
 import JsonLd from '@/components/seo/json-ld';
 import { pageMetadata } from '@/lib/seo';
+import { getAllBlogs } from '@/lib/server/content-index';
 import { collectionPageJsonLd } from '@/lib/structured-data';
 
 const DESCRIPTION =
@@ -17,53 +18,44 @@ export const metadata = pageMetadata({
 
 export default function BlogsListPage() {
     const blogs = getAllBlogs().filter((blog) => blog.title);
+    const posts: BlogCardPost[] = blogs.map((blog) => ({
+        slug: blog.slug!,
+        title: blog.title,
+        description: blog.description,
+        date: blog.date,
+        tags: blog.tags,
+        category: blog.category,
+        image: blog.image,
+    }));
 
     return (
-        <div className="flex-1 container-wide py-16">
+        <main className="flex-1 py-12 sm:py-16">
             <JsonLd
                 data={collectionPageJsonLd({
                     path: '/blog',
                     name: 'Blog',
                     description: DESCRIPTION,
-                    items: blogs.map((blog) => ({
-                        name: blog.title,
-                        path: `/blog/${blog.slug}`,
+                    items: posts.map((post) => ({
+                        name: post.title,
+                        path: `/blog/${post.slug}`,
                     })),
                 })}
             />
-            <div className="md:flex">
-                <div className="md:w-1/3 md:pt-56">
-                    <SectionHeader
-                        title="blogs"
-                        primaryText="thoughts"
-                        secondaryText="worth sharing"
-                    />
+            <Container size="default" className="space-y-8">
+                <div className="space-y-4 text-center">
+                    <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
+                        Blogs
+                    </h1>
+                    <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+                        Thoughts, tutorials and notes on Flutter, Dart,
+                        architecture and open source.
+                    </p>
                 </div>
 
-                <div className="md:flex-1">
-                    {blogs
-                        .map((blog) => {
-                            let formattedDate = blog.date;
-                            try {
-                                const dateObject = new Date(blog.date);
-                                if (!isNaN(dateObject.getTime())) {
-                                    formattedDate = format(dateObject, 'MMMM d, yyyy');
-                                }
-                            } catch (error) {
-                                console.error("Error formatting date:", error);
-                            }
+                <div className="border-t border-border" />
 
-                            return (
-                                <ListRow
-                                    key={blog.slug}
-                                    href={`/blog/${blog.slug}`}
-                                    label={blog.title.toLowerCase()}
-                                    meta={formattedDate}
-                                />
-                            );
-                        })}
-                </div>
-            </div>
-        </div>
+                <BlogListing posts={posts} />
+            </Container>
+        </main>
     );
 }

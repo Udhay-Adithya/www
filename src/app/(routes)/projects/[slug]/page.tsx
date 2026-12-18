@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { format } from 'date-fns';
-import Link from 'next/link';
-import { getProjectBySlug } from '@/lib/server/projects-mdx';
-import { getAllProjects } from '@/lib/server/content-index';
 import { MoveUpRight } from 'lucide-react';
-import ArticleHeader from '@/components/common/article-header';
+import Container from '@/components/layout/container';
+import PageHeader from '@/components/common/page-header';
 import CoverImage from '@/components/common/cover-image';
 import JsonLd from '@/components/seo/json-ld';
 import { pageMetadata } from '@/lib/seo';
+import { getAllProjects } from '@/lib/server/content-index';
+import { getProjectBySlug } from '@/lib/server/projects-mdx';
 import { projectJsonLd } from '@/lib/structured-data';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,7 +43,6 @@ export default async function ProjectPage({ params }: Props) {
         notFound();
     }
 
-    // Format date range
     let dateRange = '';
     try {
         if (project.frontmatter.startDate) {
@@ -50,31 +50,30 @@ export default async function ProjectPage({ params }: Props) {
             const startFormatted = !isNaN(startDate.getTime())
                 ? format(startDate, 'MMM yyyy')
                 : project.frontmatter.startDate;
-
             const endDate = project.frontmatter.endDate
                 ? new Date(project.frontmatter.endDate)
                 : null;
-
-            const endFormatted = endDate && !isNaN(endDate.getTime())
-                ? format(endDate, 'MMM yyyy')
-                : project.frontmatter.endDate || 'Present';
-
+            const endFormatted =
+                endDate && !isNaN(endDate.getTime())
+                    ? format(endDate, 'MMM yyyy')
+                    : project.frontmatter.endDate || 'Present';
             dateRange = `${startFormatted} — ${endFormatted}`;
         }
-    } catch (error) {
-        console.error("Error formatting date range:", error);
+    } catch {
         dateRange = `${project.frontmatter.startDate || ''} — ${project.frontmatter.endDate || 'Present'}`;
     }
 
+    const description =
+        project.frontmatter.description ??
+        `${project.frontmatter.title} — a project built by Udhay Adithya.`;
+
     return (
-        <main className="flex-1 container-wide py-16">
+        <main className="flex-1 py-10 sm:py-14">
             <JsonLd
                 data={projectJsonLd({
                     slug,
                     title: project.frontmatter.title,
-                    description:
-                        project.frontmatter.description ??
-                        `${project.frontmatter.title} — a project built by Udhay Adithya.`,
+                    description,
                     startDate: project.frontmatter.startDate,
                     endDate: project.frontmatter.endDate,
                     technologies: project.frontmatter.technologies,
@@ -82,48 +81,51 @@ export default async function ProjectPage({ params }: Props) {
                     image: project.frontmatter.image,
                 })}
             />
-            <ArticleHeader
-                backHref="/projects"
-                backLabel="projects"
-                meta={dateRange}
-                title={project.frontmatter.title?.toLowerCase() ?? slug}
-                subtitle={project.frontmatter.description}
-            />
+            <Container size="default" className="max-w-3xl">
+                <PageHeader
+                    backHref="/projects"
+                    backLabel="Back to Projects"
+                    meta={dateRange}
+                    title={project.frontmatter.title}
+                    subtitle={description}
+                />
 
-            <article className="article-column mt-24">
-                {project.frontmatter.image && (
-                    <CoverImage
-                        src={project.frontmatter.image}
-                        alt={project.frontmatter.title ?? slug}
-                    />
-                )}
-
-                <div className="blog-content">
-                    {project.content}
-                </div>
-
-                <footer className="mt-20 flex flex-wrap items-center gap-2">
-                    {project.frontmatter.github && (
-                        <Link
-                            href={project.frontmatter.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs px-3 py-1.5 border border-border rounded-full hover:bg-muted/50 transition-colors inline-flex items-center gap-1.5"
-                        >
-                            source
-                            <MoveUpRight size={12} className="inline-block" />
-                        </Link>
+                <article className="blog-content">
+                    {project.frontmatter.image && (
+                        <div className="mb-12 overflow-hidden rounded-lg border border-border">
+                            <CoverImage
+                                src={project.frontmatter.image}
+                                alt={project.frontmatter.title}
+                                className="h-auto w-full"
+                            />
+                        </div>
                     )}
-                    {project.frontmatter.technologies?.map((tech: string) => (
-                        <span
-                            key={tech}
-                            className="text-xs px-3 py-1.5 border border-border rounded-full text-muted-foreground"
-                        >
-                            {tech.toLowerCase()}
-                        </span>
-                    ))}
-                </footer>
-            </article>
+
+                    {project.content}
+
+                    <footer className="mt-12 flex flex-wrap items-center gap-2 border-t border-border pt-8">
+                        {project.frontmatter.github && (
+                            <Link
+                                href={project.frontmatter.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs text-foreground transition-colors hover:bg-muted"
+                            >
+                                Source
+                                <MoveUpRight size={12} className="inline-block" />
+                            </Link>
+                        )}
+                        {project.frontmatter.technologies?.map((tech) => (
+                            <span
+                                key={tech}
+                                className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground"
+                            >
+                                {tech}
+                            </span>
+                        ))}
+                    </footer>
+                </article>
+            </Container>
         </main>
     );
 }

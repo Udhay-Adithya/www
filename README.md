@@ -46,22 +46,26 @@ against that map.
 
 ```yaml
 ---
-id: "FT4C3Y"          # optional 6-char id, used as the url if set
+id: "FT4C3Y"          # optional legacy id; old /blog/<id> URLs redirect to the title slug
 title: "Factory constructors in Dart"
 date: "2026-03-06"    # published date, ISO YYYY-MM-DD
 updatedDate: "2026-03-10" # optional, only when the post is materially revised
 description: "..."     # optional; used for search and social descriptions
 tags: ["Dart"]         # optional
-image: "/cover.png"    # optional; also used as the social image
+image: "/cover.png"    # optional; otherwise a typographic cover is generated
 ---
 ```
 
+The blog URL is now the title slug, for example
+`/blog/factory-constructors-in-dart`. Old short-id URLs such as
+`/blog/FT4C3Y` permanently redirect there.
+
 Page metadata, canonical URLs, Open Graph tags, JSON-LD, the sitemap,
-RSS feed and `llms.txt` are generated from the frontmatter and the
-content directory automatically. Adding an `.mdx` file is enough — no
-separate registration step. Just make sure `title`, `date` and a useful
-`description` are present, and set `updatedDate` when a post actually
-changes.
+RSS feed, `llms.txt` and fallback covers are generated from the
+frontmatter and content directory automatically. Adding an `.mdx` file
+is enough — no separate registration step. Just make sure `title`,
+`date` and a useful `description` are present, and set `updatedDate`
+when a post actually changes.
 
 **work** — `src/content/work/<slug>.mdx`
 
@@ -142,5 +146,6 @@ src/
   app/(routes)/     pages
   components/       ui
   content/          the mdx
+  data/resume.ts    homepage content (work, education, skills, achievements, links)
   lib/server/       reading and rendering the mdx
 ```

@@ -1,16 +1,17 @@
-import ArticleHeader from '@/components/common/article-header';
+import Container from '@/components/layout/container';
+import PageHeader from '@/components/common/page-header';
 
 export default function NotFound() {
     return (
-        <main className="flex-1 container-wide py-16">
-            <ArticleHeader
-                backHref="/work"
-                backLabel="work"
-                title="nothing here"
-            />
-            <div className="article-column mt-24 text-muted-foreground">
-                the work experience you&rsquo;re looking for doesn&rsquo;t exist or was moved.
-            </div>
+        <main className="flex-1 py-12 sm:py-16">
+            <Container size="default">
+                <PageHeader
+                    backHref="/work"
+                    backLabel="Back to Work"
+                    title="Role not found"
+                    subtitle="The role you're looking for doesn't exist or was moved."
+                />
+            </Container>
         </main>
     );
 }

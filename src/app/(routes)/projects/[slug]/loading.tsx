@@ -1,22 +1,17 @@
 export default function Loading() {
     return (
-        <div className="flex-1 container-wide py-16 animate-pulse">
-            <div className="lg:flex lg:items-start">
-                <div className="lg:flex-1">
-                    <div className="h-6 w-20 bg-muted rounded" />
-                </div>
-                <div className="mt-10 lg:mt-0 lg:w-[35rem] flex flex-col lg:items-center gap-3">
-                    <div className="h-4 w-40 bg-muted rounded" />
-                    <div className="h-5 w-56 bg-muted rounded" />
-                    <div className="h-4 w-32 bg-muted rounded" />
-                </div>
-                <div className="hidden lg:block lg:flex-1" />
+        <div className="mx-auto w-full max-w-3xl animate-pulse px-4 py-14 sm:px-6">
+            <div className="mb-8 h-4 w-28 rounded bg-muted" />
+            <div className="mb-10 space-y-4">
+                <div className="h-4 w-36 rounded bg-muted" />
+                <div className="h-9 w-2/3 rounded bg-muted" />
+                <div className="h-4 w-1/2 rounded bg-muted" />
             </div>
-            <div className="article-column mt-24 space-y-3">
-                <div className="h-4 w-full bg-muted rounded" />
-                <div className="h-4 w-11/12 bg-muted rounded" />
-                <div className="h-4 w-10/12 bg-muted rounded" />
-                <div className="h-4 w-9/12 bg-muted rounded" />
+            <div className="mb-10 aspect-video w-full rounded-lg bg-muted" />
+            <div className="space-y-3">
+                <div className="h-4 w-full rounded bg-muted" />
+                <div className="h-4 w-11/12 rounded bg-muted" />
+                <div className="h-4 w-10/12 rounded bg-muted" />
             </div>
         </div>
     );

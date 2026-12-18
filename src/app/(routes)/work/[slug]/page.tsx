@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { format } from 'date-fns';
-import Image from 'next/image';
-import { getWorkBySlug } from '@/lib/server/work-mdx';
-import { getAllWork } from '@/lib/server/content-index';
-import ArticleHeader from '@/components/common/article-header';
+import Container from '@/components/layout/container';
+import PageHeader from '@/components/common/page-header';
 import JsonLd from '@/components/seo/json-ld';
 import { pageMetadata } from '@/lib/seo';
+import { getAllWork } from '@/lib/server/content-index';
+import { getWorkBySlug } from '@/lib/server/work-mdx';
 import { workPageJsonLd } from '@/lib/structured-data';
 
 type Props = {
@@ -44,7 +45,6 @@ export default async function WorkPage({ params }: Props) {
         notFound();
     }
 
-    // Format date range
     let dateRange = '';
     try {
         if (work.frontmatter.startDate) {
@@ -52,28 +52,28 @@ export default async function WorkPage({ params }: Props) {
             const startFormatted = !isNaN(startDate.getTime())
                 ? format(startDate, 'MMM yyyy')
                 : work.frontmatter.startDate;
-
             const endDate = work.frontmatter.endDate
                 ? new Date(work.frontmatter.endDate)
                 : null;
-
-            const endFormatted = endDate && !isNaN(endDate.getTime())
-                ? format(endDate, 'MMM yyyy')
-                : work.frontmatter.endDate || 'Present';
-
+            const endFormatted =
+                endDate && !isNaN(endDate.getTime())
+                    ? format(endDate, 'MMM yyyy')
+                    : work.frontmatter.endDate || 'Present';
             dateRange = `${startFormatted} — ${endFormatted}`;
         }
-    } catch (error) {
-        console.error("Error formatting date range:", error);
+    } catch {
         dateRange = `${work.frontmatter.startDate || ''} — ${work.frontmatter.endDate || 'Present'}`;
     }
 
     const description =
         work.frontmatter.description ??
         `${work.frontmatter.role} at ${work.frontmatter.company} — work experience of Udhay Adithya.`;
+    const meta = [dateRange, work.frontmatter.location]
+        .filter(Boolean)
+        .join(' · ');
 
     return (
-        <main className="flex-1 container-wide py-16">
+        <main className="flex-1 py-10 sm:py-14">
             <JsonLd
                 data={workPageJsonLd({
                     slug,
@@ -84,55 +84,53 @@ export default async function WorkPage({ params }: Props) {
                     skills: work.frontmatter.skills,
                 })}
             />
-            <ArticleHeader
-                backHref="/work"
-                backLabel="work"
-                meta={dateRange}
-                title={work.frontmatter.company.toLowerCase()}
-                subtitle={work.frontmatter.role.toLowerCase()}
-            />
+            <Container size="default" className="max-w-3xl">
+                <PageHeader
+                    backHref="/work"
+                    backLabel="Back to Work"
+                    meta={meta}
+                    title={work.frontmatter.company}
+                    subtitle={work.frontmatter.role}
+                />
 
-            <article className="article-column mt-24">
-                {work.frontmatter.image && (
-                    <div className="mb-12 flex justify-center">
-                        <Image
-                            src={work.frontmatter.image}
-                            alt={work.frontmatter.company}
-                            width={40}
-                            height={40}
-                            className="object-contain"
-                            priority
-                        />
-                    </div>
-                )}
+                <article className="blog-content">
+                    {work.frontmatter.image && (
+                        <div className="mb-10 flex justify-center">
+                            <Image
+                                src={work.frontmatter.image}
+                                alt={work.frontmatter.company}
+                                width={48}
+                                height={48}
+                                className="object-contain"
+                                priority
+                            />
+                        </div>
+                    )}
 
-                {/* One .blog-content block so the description and the body share a
-                    single vertical rhythm rather than butting up against each other */}
-                <div className="blog-content">
                     {work.frontmatter.description && (
                         <p>{work.frontmatter.description}</p>
                     )}
                     {work.content}
-                </div>
 
-                {work.frontmatter.skills && work.frontmatter.skills.length > 0 && (
-                    <footer className="mt-20 flex flex-wrap gap-2">
-                        {work.frontmatter.skills.map((skill: string) => (
-                            <span
-                                key={skill}
-                                className="text-xs px-3 py-1.5 border border-border rounded-full text-muted-foreground"
-                            >
-                                {skill.toLowerCase()}
-                            </span>
-                        ))}
-                    </footer>
-                )}
-            </article>
+                    {work.frontmatter.skills &&
+                        work.frontmatter.skills.length > 0 && (
+                            <footer className="mt-12 flex flex-wrap gap-2 border-t border-border pt-8">
+                                {work.frontmatter.skills.map((skill) => (
+                                    <span
+                                        key={skill}
+                                        className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground"
+                                    >
+                                        {skill}
+                                    </span>
+                                ))}
+                            </footer>
+                        )}
+                </article>
+            </Container>
         </main>
     );
 }
 
-// SSG for work pages
 export function generateStaticParams() {
     return getAllWork().map(({ slug }) => ({ slug }));
 }

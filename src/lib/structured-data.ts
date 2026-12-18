@@ -27,8 +27,10 @@ export const personSchema = {
     image: AUTHOR.avatar,
     jobTitle: AUTHOR.jobTitle,
     description: AUTHOR.description,
+    email: AUTHOR.email,
     sameAs: AUTHOR.sameAs,
     knowsAbout: AUTHOR.knowsAbout,
+    alumniOf: AUTHOR.alumniOf,
 };
 
 export const websiteSchema = {
