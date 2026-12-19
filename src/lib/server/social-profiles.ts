@@ -2,6 +2,7 @@ import {
     SOCIAL_DATA,
     type ContributionDay,
     type GitHubProfile,
+    type LeetCodeProfile,
     type SocialProfiles,
 } from '@/config/Social';
 
@@ -80,10 +81,173 @@ async function fetchGitHubActivity(username: string): Promise<ContributionDay[]>
         .map(({ date, count, level }) => ({ date, count, level }));
 }
 
+
+const LEETCODE_QUERY = `
+query userPublicProfile($username: String!) {
+  matchedUser(username: $username) {
+    username
+    profile {
+      realName
+      userAvatar
+      ranking
+      reputation
+      school
+      countryName
+      company
+      jobTitle
+      websites
+      skillTags
+    }
+    submitStats {
+      acSubmissionNum {
+        difficulty
+        count
+        submissions
+      }
+      totalSubmissionNum {
+        difficulty
+        count
+        submissions
+      }
+    }
+    userCalendar {
+      activeYears
+      streak
+      totalActiveDays
+    }
+    badges {
+      id
+      displayName
+      icon
+    }
+  }
+}
+`;
+
+type LeetCodeStatsNode = {
+    difficulty?: string;
+    count?: number;
+    submissions?: number;
+};
+
+type LeetCodeResponse = {
+    data?: {
+        matchedUser?: {
+            username?: string;
+            profile?: {
+                realName?: string | null;
+                ranking?: number | null;
+                reputation?: number | null;
+                school?: string | null;
+                countryName?: string | null;
+                websites?: string[] | null;
+                skillTags?: string[] | null;
+            } | null;
+            submitStats?: {
+                acSubmissionNum?: LeetCodeStatsNode[] | null;
+                totalSubmissionNum?: LeetCodeStatsNode[] | null;
+            } | null;
+            userCalendar?: {
+                activeYears?: number[] | null;
+                streak?: number | null;
+                totalActiveDays?: number | null;
+            } | null;
+            badges?: {
+                id?: string;
+                displayName?: string;
+                icon?: string | null;
+            }[] | null;
+        } | null;
+    } | null;
+};
+
+function findStat(
+    stats: LeetCodeStatsNode[] | null | undefined,
+    difficulty: string,
+) {
+    return (
+        stats?.find(
+            (item) =>
+                (item.difficulty ?? '').toLowerCase() === difficulty.toLowerCase(),
+        ) ?? null
+    );
+}
+
+async function fetchLeetCode(username: string): Promise<LeetCodeProfile | null> {
+    try {
+        const res = await fetch('https://leetcode.com/graphql', {
+            method: 'POST',
+            ...FETCH_OPTS,
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                Referer: `https://leetcode.com/u/${username}/`,
+                'User-Agent':
+                    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36',
+            },
+            body: JSON.stringify({
+                query: LEETCODE_QUERY,
+                variables: { username },
+            }),
+            signal: AbortSignal.timeout(5000),
+        });
+        if (!res.ok) return null;
+        const json = (await res.json()) as LeetCodeResponse;
+        const matched = json.data?.matchedUser;
+        if (!matched) return null;
+
+        const profile = matched.profile ?? {};
+        const accepted = matched.submitStats?.acSubmissionNum ?? [];
+        const total = matched.submitStats?.totalSubmissionNum ?? [];
+        const allAccepted = findStat(accepted, 'All');
+        const allTotal = findStat(total, 'All');
+        const calendar = matched.userCalendar ?? {};
+
+        return {
+            username: matched.username ?? username,
+            realName: profile.realName ?? null,
+            ranking: typeof profile.ranking === 'number' ? profile.ranking : null,
+            reputation: profile.reputation ?? 0,
+            countryName: profile.countryName ?? null,
+            school: profile.school ?? null,
+            websites: (profile.websites ?? []).filter(
+                (site): site is string => typeof site === 'string',
+            ),
+            skillTags: (profile.skillTags ?? []).filter(
+                (tag): tag is string => typeof tag === 'string',
+            ),
+            solved: {
+                all: allAccepted?.count ?? 0,
+                easy: findStat(accepted, 'Easy')?.count ?? 0,
+                medium: findStat(accepted, 'Medium')?.count ?? 0,
+                hard: findStat(accepted, 'Hard')?.count ?? 0,
+            },
+            acceptedSubmissions: allAccepted?.submissions ?? 0,
+            totalSubmissions: allTotal?.submissions ?? 0,
+            streak: calendar.streak ?? 0,
+            totalActiveDays: calendar.totalActiveDays ?? 0,
+            activeYears: calendar.activeYears ?? [],
+            badges: (matched.badges ?? [])
+                .filter((badge) => badge.id && badge.displayName)
+                .map((badge) => ({
+                    id: badge.id as string,
+                    displayName: badge.displayName as string,
+                    icon: badge.icon ?? null,
+                })),
+        };
+    } catch {
+        return null;
+    }
+}
+
 export async function getSocialProfiles(): Promise<SocialProfiles> {
-    const [github, githubActivity] = await Promise.all([
+    const leetcodeUsername =
+        SOCIAL_DATA.social.leetcode.url.match(/\/u\/([^/?#]+)/)?.[1] ??
+        'UdhayFtw';
+    const [github, githubActivity, leetcode] = await Promise.all([
         fetchGitHub(SOCIAL_DATA.githubUsername),
         fetchGitHubActivity(SOCIAL_DATA.githubUsername),
+        fetchLeetCode(leetcodeUsername),
     ]);
-    return { github, githubActivity };
+    return { github, githubActivity, leetcode };
 }

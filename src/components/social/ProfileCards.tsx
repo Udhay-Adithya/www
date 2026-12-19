@@ -7,6 +7,7 @@ import {
     SOCIAL_DATA as DATA,
     type ContributionDay,
     type GitHubProfile,
+    type LeetCodeProfile,
     type SocialProfiles,
 } from "@/config/Social";
 
@@ -389,9 +390,11 @@ const LEETCODE_TOPICS = [
     "Problem solving",
 ];
 
-function LeetCodeCard() {
+function LeetCodeCard({ profile }: { profile: LeetCodeProfile | null }) {
     const handle =
-        DATA.social.leetcode.url.match(/\/u\/([^/?#]+)/)?.[1] ?? "UdhayFtw";
+        profile?.username ??
+        DATA.social.leetcode.url.match(/\/u\/([^/?#]+)/)?.[1] ??
+        "UdhayFtw";
 
     return (
         <Shell
@@ -400,37 +403,116 @@ function LeetCodeCard() {
             name={DATA.name}
             handle={`@${handle}`}
         >
-            <p className="mt-2 text-sm">
-                Practicing algorithms and data structures.
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-                {DATA.location}
-            </p>
-            <div className="mt-3 border-t border-border pt-3">
-                <div className="mb-1.5 text-xs text-muted-foreground">
-                    Focused on
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                    {LEETCODE_TOPICS.map((topic) => (
-                        <span
-                            key={topic}
-                            className="rounded-full border border-border bg-muted/60 px-2 py-0.5 text-xs text-muted-foreground"
-                        >
-                            {topic}
+            {profile ? (
+                <>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                        <div className="rounded-lg border border-border bg-muted/30 px-2.5 py-2">
+                            <div className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
+                                Solved
+                            </div>
+                            <div className="text-lg leading-tight font-semibold tabular-nums">
+                                {profile.solved.all}
+                            </div>
+                        </div>
+                        <div className="rounded-lg border border-border bg-muted/30 px-2.5 py-2">
+                            <div className="text-[10px] font-medium tracking-wider text-muted-foreground uppercase">
+                                Global rank
+                            </div>
+                            <div className="text-lg leading-tight font-semibold tabular-nums">
+                                {profile.ranking
+                                    ? `#${profile.ranking.toLocaleString("en-US")}`
+                                    : "N/A"}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="mt-2 grid grid-cols-3 gap-1.5 text-center">
+                        <div className="rounded-md bg-[#00b8a3]/10 px-1.5 py-1.5">
+                            <div className="text-sm font-semibold text-[#008f7f] tabular-nums dark:text-[#3fe0cc]">
+                                {profile.solved.easy}
+                            </div>
+                            <div className="text-[10px] text-muted-foreground">
+                                Easy
+                            </div>
+                        </div>
+                        <div className="rounded-md bg-[#ffb800]/15 px-1.5 py-1.5">
+                            <div className="text-sm font-semibold text-[#a87500] tabular-nums dark:text-[#ffc01e]">
+                                {profile.solved.medium}
+                            </div>
+                            <div className="text-[10px] text-muted-foreground">
+                                Medium
+                            </div>
+                        </div>
+                        <div className="rounded-md bg-[#ef4743]/10 px-1.5 py-1.5">
+                            <div className="text-sm font-semibold text-[#c73834] tabular-nums dark:text-[#ff6b67]">
+                                {profile.solved.hard}
+                            </div>
+                            <div className="text-[10px] text-muted-foreground">
+                                Hard
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-2.5 text-xs text-muted-foreground">
+                        <span>{profile.totalActiveDays} active days</span>
+                        <span>
+                            {profile.streak} day streak
                         </span>
-                    ))}
-                </div>
-            </div>
-            <div className="mt-3 flex">
-                <a
-                    href={DATA.social.leetcode.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={buttonClass("leetcode")}
-                >
-                    View on LeetCode
-                </a>
-            </div>
+                    </div>
+                    {profile.badges[0] && (
+                        <div className="mt-2 truncate text-xs text-muted-foreground">
+                            <span className="mr-1.5 text-[#c47a00] dark:text-[#ffc01e]">
+                                ★
+                            </span>
+                            {profile.badges[0].displayName}
+                        </div>
+                    )}
+                    <div className="mt-3 flex">
+                        <a
+                            href={DATA.social.leetcode.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={buttonClass("leetcode")}
+                        >
+                            View on LeetCode
+                        </a>
+                    </div>
+                </>
+            ) : (
+                <>
+                    <p className="mt-2 text-sm">
+                        Practicing algorithms and data structures.
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                        {DATA.location}
+                    </p>
+                    <div className="mt-3 border-t border-border pt-3">
+                        <div className="mb-1.5 text-xs text-muted-foreground">
+                            Focused on
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                            {LEETCODE_TOPICS.map((topic) => (
+                                <span
+                                    key={topic}
+                                    className="rounded-full border border-border bg-muted/60 px-2 py-0.5 text-xs text-muted-foreground"
+                                >
+                                    {topic}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="mt-3 flex">
+                        <a
+                            href={DATA.social.leetcode.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={buttonClass("leetcode")}
+                        >
+                            View on LeetCode
+                        </a>
+                    </div>
+                </>
+            )}
         </Shell>
     );
 }
@@ -550,7 +632,7 @@ export function ProfileCard({
         case "linkedin":
             return <LinkedInCard />;
         case "leetcode":
-            return <LeetCodeCard />;
+            return <LeetCodeCard profile={profiles.leetcode} />;
         case "x":
             return <XCard />;
         case "email":

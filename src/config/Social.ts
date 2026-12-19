@@ -15,9 +15,39 @@ export type GitHubProfile = {
     createdAt: string | null;
 };
 
+export type LeetCodeBadge = {
+    id: string;
+    displayName: string;
+    icon: string | null;
+};
+
+export type LeetCodeProfile = {
+    username: string;
+    realName: string | null;
+    ranking: number | null;
+    reputation: number;
+    countryName: string | null;
+    school: string | null;
+    websites: string[];
+    skillTags: string[];
+    solved: {
+        all: number;
+        easy: number;
+        medium: number;
+        hard: number;
+    };
+    acceptedSubmissions: number;
+    totalSubmissions: number;
+    streak: number;
+    totalActiveDays: number;
+    activeYears: number[];
+    badges: LeetCodeBadge[];
+};
+
 export type SocialProfiles = {
     github: GitHubProfile | null;
     githubActivity: ContributionDay[];
+    leetcode: LeetCodeProfile | null;
 };
 
 export type SocialWorkItem = {
