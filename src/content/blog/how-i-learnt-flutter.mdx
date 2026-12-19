@@ -27,7 +27,7 @@ For about two weeks, that actually felt like it was working. Screens appeared. B
 
 But I did not understand a single line of any of it. I was a middleman between the AI and the IDE.
 
-It all fell apart the moment I needed to make changes. I wanted to add something small — a loading indicator, maybe — and I couldn't figure out where to put it because I had no mental model of how the code was structured. I would ask ChatGPT to fix it, it would generate something new, I would paste it over the old code, and now something else would break. This went on for a while before I finally admitted to myself that I was going in circles.
+It all fell apart the moment I needed to make changes. I wanted to add something small, like a loading indicator maybe, and I couldn't figure out where to put it because I had no mental model of how the code was structured. I would ask ChatGPT to fix it, it would generate something new, I would paste it over the old code, and now something else would break. This went on for a while before I finally admitted to myself that I was going in circles.
 
 The codebase I had built was genuinely unreadable. Files with no clear purpose. Widget trees nested so deep that scrolling through them made me feel dizzy. State being passed around in ways that even the AI couldn't explain properly.
 
@@ -63,7 +63,7 @@ Async programming in Dart, Futures, async/await, Streams, is deeply integrated i
 
 Once I started learning Flutter properly, the first real shift in my understanding came when I stopped thinking about widgets as "UI components" and started thinking about them as **descriptions of what should be on screen**.
 
-In Flutter, everything is a widget — the screen itself, the padding around a button, the button, the text inside the button. You build your UI by combining these descriptions into a tree, and Flutter takes that tree and renders it.
+In Flutter, everything is a widget: the screen itself, the padding around a button, the button, the text inside the button. You build your UI by combining these descriptions into a tree, and Flutter takes that tree and renders it.
 
 This sounds simple but it takes a while to actually land. The moment it did, I stopped fighting the layout system. I stopped randomly wrapping things in `Padding` and hoping it worked. I started being deliberate about the widget tree because I understood what I was building.
 

@@ -69,7 +69,7 @@ export function profilePageJsonLd() {
         '@type': 'ProfilePage',
         '@id': `${absoluteUrl('/')}#profile`,
         url: absoluteUrl('/'),
-        name: `${SITE_NAME} — ${AUTHOR.jobTitle}`,
+        name: `${SITE_NAME} | ${AUTHOR.jobTitle}`,
         description: SITE_DESCRIPTION,
         inLanguage: 'en',
         isPartOf: { '@id': WEBSITE_ID },

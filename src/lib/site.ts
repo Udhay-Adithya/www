@@ -1,29 +1,38 @@
+import { resumeConfig } from '@/config/Resume';
+
 export const SITE_URL = 'https://udhay-adithya.me';
 
 export const SITE_NAME = 'Udhay Adithya';
 
-export const SITE_TITLE = 'Udhay Adithya — Flutter developer & designer';
+export const SITE_TITLE = 'Udhay Adithya | Flutter developer & designer';
 
 export const SITE_DESCRIPTION =
-    'Personal site of Udhay Adithya — a Flutter developer and designer. Notes on Flutter, Dart, app architecture and open source, plus selected work and projects.';
+    'Personal site of Udhay Adithya, a Flutter developer and designer who builds mobile apps. Notes on Flutter, Dart, app architecture, design and open source, plus selected work, projects and photography.';
 
 export const AUTHOR = {
     name: 'Udhay Adithya',
     alternateName: 'udhay adithya',
     jobTitle: 'Flutter Developer & Designer',
     description:
-        'Udhay Adithya is a Flutter developer and designer who writes about Flutter, Dart, software architecture and open source.',
+        'Udhay Adithya is a Flutter developer and designer who builds mobile apps and writes about Flutter, Dart, software architecture, design and open source.',
     url: SITE_URL,
-    avatar: 'https://github.com/Udhay-Adithya.png',
+    avatar: `${SITE_URL}/assets/logo.png`,
     sameAs: [
         'https://github.com/Udhay-Adithya',
+        'https://leetcode.com/u/UdhayFtw/',
         'https://linkedin.com/in/udhay-adithya',
         'https://x.com/UdhayFtw',
     ],
     knowsAbout: [
         'Flutter',
         'Dart',
+        'Kotlin',
+        'Android',
+        'Jetpack Compose',
+        'Python',
+        'FastAPI',
         'Mobile Development',
+        'UI Design',
         'Software Architecture',
         'Open Source',
     ],
@@ -31,11 +40,12 @@ export const AUTHOR = {
 
 export const SOCIAL_LINKS = [
     { label: 'GitHub', href: 'https://github.com/Udhay-Adithya' },
+    { label: 'LeetCode', href: 'https://leetcode.com/u/UdhayFtw/' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/udhay-adithya' },
     { label: 'X', href: 'https://x.com/UdhayFtw' },
     {
         label: 'Resume',
-        href: 'https://github.com/Udhay-Adithya/Udhay-Adithya/releases/latest/download/Adithya.Resume.pdf',
+        href: resumeConfig.viewerUrl,
     },
 ];
 
@@ -43,7 +53,7 @@ export const DEFAULT_OG_IMAGE = {
     url: '/og.png',
     width: 1200,
     height: 630,
-    alt: 'Udhay Adithya — Flutter developer & designer',
+    alt: 'Udhay Adithya, Flutter developer and designer who builds mobile apps',
 };
 
 export const PERSON_ID = `${SITE_URL}/#person`;

@@ -32,6 +32,21 @@ export interface ProjectMeta {
     endDate?: string;
     technologies: string[];
     github?: string;
+    live?: string;
+    featured?: number;
+    status?: 'active' | 'completed' | 'in-progress';
     slug: string;
+}
+
+export interface ProjectCardData {
+    slug: string;
+    title: string;
+    description: string;
+    image?: string;
+    technologies: string[];
+    github?: string;
+    live?: string;
+    isWorking: boolean;
+    year: string;
 }
 

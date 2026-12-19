@@ -1,13 +1,13 @@
-import { getAllBlogs } from '@/lib/server/content-index';
-import { format } from 'date-fns';
-import SectionHeader from '@/components/common/section-header';
-import ListRow from '@/components/common/list-row';
+import Container from '@/components/common/Container';
+import PageDescription from '@/components/common/PageDescription';
+import BlogListClient from '@/components/blog/BlogListClient';
 import JsonLd from '@/components/seo/json-ld';
+import { normalizeTags } from '@/lib/blog-utils';
+import { getAllBlogs } from '@/lib/server/content-index';
 import { pageMetadata } from '@/lib/seo';
 import { collectionPageJsonLd } from '@/lib/structured-data';
 
-const DESCRIPTION =
-    'Notes on Flutter, Dart, app architecture, testing, caching and open source by Udhay Adithya.';
+const DESCRIPTION = 'thoughts worth sharing';
 
 export const metadata = pageMetadata({
     path: '/blog',
@@ -15,55 +15,39 @@ export const metadata = pageMetadata({
     description: DESCRIPTION,
 });
 
-export default function BlogsListPage() {
-    const blogs = getAllBlogs().filter((blog) => blog.title);
+export default function BlogPage() {
+    const posts = getAllBlogs()
+        .filter((blog) => blog.title)
+        .map((blog) => ({
+            ...blog,
+            slug: blog.slug ?? blog.id ?? '',
+            tags: normalizeTags(blog.tags),
+        }));
 
     return (
-        <div className="flex-1 container-wide py-16">
+        <main>
             <JsonLd
                 data={collectionPageJsonLd({
                     path: '/blog',
                     name: 'Blog',
                     description: DESCRIPTION,
-                    items: blogs.map((blog) => ({
+                    items: posts.map((blog) => ({
                         name: blog.title,
                         path: `/blog/${blog.slug}`,
                     })),
                 })}
             />
-            <div className="md:flex">
-                <div className="md:w-1/3 md:pt-56">
-                    <SectionHeader
-                        title="blogs"
-                        primaryText="thoughts"
-                        secondaryText="worth sharing"
-                    />
-                </div>
-
-                <div className="md:flex-1">
-                    {blogs
-                        .map((blog) => {
-                            let formattedDate = blog.date;
-                            try {
-                                const dateObject = new Date(blog.date);
-                                if (!isNaN(dateObject.getTime())) {
-                                    formattedDate = format(dateObject, 'MMMM d, yyyy');
-                                }
-                            } catch (error) {
-                                console.error("Error formatting date:", error);
-                            }
-
-                            return (
-                                <ListRow
-                                    key={blog.slug}
-                                    href={`/blog/${blog.slug}`}
-                                    label={blog.title.toLowerCase()}
-                                    meta={formattedDate}
-                                />
-                            );
-                        })}
-                </div>
-            </div>
-        </div>
+            <Container>
+                <section className="space-y-4 pt-8">
+                    <div className="animate-in-up pb-8">
+                        <h1 className="text-2xl font-bold">Blog</h1>
+                        <PageDescription primary="thoughts">
+                            worth sharing
+                        </PageDescription>
+                    </div>
+                    <BlogListClient posts={posts} />
+                </section>
+            </Container>
+        </main>
     );
 }

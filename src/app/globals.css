@@ -1,40 +1,90 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('/fonts/HankenGrotesk-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('/fonts/HankenGrotesk-Italic-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Petemoss';
+  src: url('/fonts/petemoss.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cs-ground: var(--cs-ground);
+  --color-cs-surface: var(--cs-surface);
+  --color-cs-sunken: var(--cs-sunken);
+  --color-cs-ink: var(--cs-ink);
+  --color-cs-ink-2: var(--cs-ink-2);
+  --color-cs-ink-3: var(--cs-ink-3);
+  --color-cs-line: var(--cs-line);
+  --color-cs-accent: var(--cs-accent);
+  --color-cs-accent-soft: var(--cs-accent-soft);
+  --color-cs-baseline: var(--cs-baseline);
+  --color-cs-warn: var(--cs-warn);
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -42,38 +92,73 @@
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.09 0 0);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.12 0 0);
-  --card-foreground: oklch(0.95 0 0);
-  --popover: oklch(0.12 0 0);
-  --popover-foreground: oklch(0.95 0 0);
-  --primary: oklch(0.85 0 0);
-  --primary-foreground: oklch(0.09 0 0);
-  --secondary: oklch(0.15 0 0);
-  --secondary-foreground: oklch(0.95 0 0);
-  --muted: oklch(0.15 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.15 0 0);
-  --accent-foreground: oklch(0.95 0 0);
-  --destructive: oklch(0.65 0.2 25);
-  --border: oklch(0.18 0 0);
-  --input: oklch(0.15 0 0);
-  --ring: oklch(0.85 0 0);
-  --chart-1: oklch(0.75 0.15 140);
-  --chart-2: oklch(0.7 0.12 200);
-  --chart-3: oklch(0.68 0.1 280);
-  --chart-4: oklch(0.72 0.14 60);
-  --chart-5: oklch(0.69 0.13 320);
-  --sidebar: oklch(0.12 0 0);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.85 0 0);
-  --sidebar-primary-foreground: oklch(0.09 0 0);
-  --sidebar-accent: oklch(0.15 0 0);
-  --sidebar-accent-foreground: oklch(0.95 0 0);
-  --sidebar-border: oklch(0.18 0 0);
-  --sidebar-ring: oklch(0.85 0 0);
+  --radius: 0.45rem;
+  --blog-font-size: 16px;
+  --background: #f9f9f9;
+  --foreground: #100f0f;
+  --card: #f9f9f9;
+  --card-foreground: #100f0f;
+  --popover: #f9f9f9;
+  --popover-foreground: #100f0f;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #df2225;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --shadow-raised: 0 0 0 1px #0000000f, 0 1px 3px #0000000d, 0 4px 10px -4px #0000000d;
+  --shadow-raised-hover: 0 0 0 1px #00000014, 0 1px 3px #00000012, 0 4px 10px -4px #00000014;
+  --cs-ground: #f9f9f9;
+  --cs-surface: #ffffff;
+  --cs-sunken: #f1f1f1;
+  --cs-ink: #100f0f;
+  --cs-ink-2: #5e5e5e;
+  --cs-ink-3: #8e8e8e;
+  --cs-line: #e6e6e6;
+  --cs-accent: #257de0;
+  --cs-accent-soft: #e6f0fc;
+  --cs-baseline: #b4b4b4;
+  --cs-warn: #b45309;
+}
+
+.dark {
+  --background: #100f0f;
+  --foreground: #fafafa;
+  --card: #171717;
+  --card-foreground: #fafafa;
+  --popover: #171717;
+  --popover-foreground: #fafafa;
+  --primary: #d4d4d4;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #404040;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6568;
+  --border: #ffffff1a;
+  --input: #ffffff26;
+  --ring: #737373;
+  --shadow-raised: 0 0 0 1px #ffffff17;
+  --shadow-raised-hover: 0 0 0 1px #ffffff24;
+  --cs-ground: #100f0f;
+  --cs-surface: #1a1919;
+  --cs-sunken: #151414;
+  --cs-ink: #f5f5f5;
+  --cs-ink-2: #a8a8a8;
+  --cs-ink-3: #7a7a7a;
+  --cs-line: #2a2929;
+  --cs-accent: #338ced;
+  --cs-accent-soft: #16263a;
+  --cs-baseline: #5a5a5a;
+  --cs-warn: #f59e0b;
 }
 
 @layer base {
@@ -81,259 +166,375 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: color-mix(in oklch, var(--primary) 20%, transparent);
+    background: color-mix(in oklab, var(--foreground) 16%, transparent);
   }
 }
 
-/* Page shell shared by every inner page, so the outer gutter never shifts
-   between a list and the page it links to. */
-.container-wide {
-  width: 100%;
-  max-width: 84rem;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
+.font-hanken-grotesk {
+  font-family: var(--font-sans);
 }
 
-@media (min-width: 768px) {
-  .container-wide {
-    padding-inline: 3rem;
+.font-instrument {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.font-petemoss-text {
+  font-family: 'Petemoss', cursive;
+  font-weight: 700;
+}
+
+.text-secondary {
+  color: #909092;
+}
+
+/* Scroll reveal animations (same timing as the live site) */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* The reading measure. Narrow and centred; body copy stays left-aligned
-   inside it. */
-.article-column {
-  width: 100%;
-  max-width: 38.75rem;
-  margin-inline: auto;
+.animate-in-up {
+  animation: 0.35s ease-out both fade-in-up;
 }
 
-/* Oversized ghost of the title, sitting behind it. --ghost-size is set per
-   title so a long one scales down instead of sprawling past the header. */
-.abstract-title {
-  /* Hidden on small screens: it is wider than the column there, and being
-     nowrap it would push the page into horizontal scroll */
+.animate-in-up-on-view {
+  opacity: 1;
+}
+
+@supports (animation-timeline: view()) {
+  .animate-in-up-on-view {
+    animation: fade-in-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+.animate-in-up-on-view .blog-list-item {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+.blog-list-item {
+  z-index: 0;
+  transition:
+    filter 0.3s,
+    opacity 0.3s;
+  animation: 0.35s ease-out both fade-in-up;
+  position: relative;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .blog-list:not(.blog-list--static) .blog-list-item:has(article:hover) {
+    z-index: 10;
+  }
+
+  .blog-list:not(.blog-list--static):has(article:hover)
+    .blog-list-item:not(:has(article:hover)) {
+    filter: blur(2px);
+    opacity: 0.4;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
   display: none;
-  position: absolute;
-  inset: 0;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-petemoss), cursive;
-  font-size: var(--ghost-size, 7.5rem);
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0.045;
-  pointer-events: none;
-  user-select: none;
 }
 
-/* Only once the header block is centred and wide enough to hold it */
-@media (min-width: 1024px) {
-  .abstract-title {
-    display: flex;
-  }
-}
-
-/* Article content.
-   Hierarchy comes from vertical rhythm rather than weight or size jumps, so a
-   post reads as the same document as the rest of the site. */
-.blog-content {
-  font-size: 0.9375rem;
-  line-height: 2;
-  letter-spacing: 0.015em;
-  /* Body steps back from full strength so headings and emphasis can come
-     forward without needing to be larger or heavier */
-  color: color-mix(in oklch, var(--foreground) 82%, var(--background));
-}
-
-.blog-content p {
-  margin-bottom: 1.75rem;
-}
-
-/* Headings sit at or near body size. They read as headings because they are
-   the full foreground colour against stepped-back body text, and because of
-   the space above them — not because they are big. */
-.blog-content h1,
-.blog-content h2,
-.blog-content h3,
-.blog-content h4,
-.blog-content h5,
-.blog-content h6 {
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0.015em;
+/* Blog article typography */
+.blog-prose {
   color: var(--foreground);
 }
 
-/* Headings written as **bold** in mdx shouldn't reintroduce the weight */
-.blog-content :is(h1, h2, h3, h4, h5, h6) strong {
-  font-weight: inherit;
-}
-
-/* The site is lowercase throughout, including post titles. Headings written in
-   title case would otherwise read as a different document. */
-.blog-content :is(h1, h2, h3, h4, h5, h6) {
-  text-transform: lowercase;
-}
-
-/* An identifier is a literal name — registerFactory is not registerfactory */
-.blog-content :is(h1, h2, h3, h4, h5, h6) code {
-  text-transform: none;
-}
-
-.blog-content h1 {
-  font-size: 1.125rem;
-  margin: 4.5rem 0 1.25rem;
-}
-
-.blog-content h2 {
-  font-size: 1rem;
-  margin: 4rem 0 1.25rem;
-}
-
-.blog-content h3 {
-  font-size: 0.9375rem;
-  margin: 3rem 0 1rem;
-}
-
-.blog-content h4,
-.blog-content h5,
-.blog-content h6 {
-  font-size: 0.9375rem;
+.blog-prose :where(p, li) {
   color: var(--muted-foreground);
-  margin: 2.25rem 0 0.75rem;
+  line-height: 1.75;
 }
 
-/* The article header already sets the space above the content */
-.blog-content > :first-child {
+.blog-prose :where(p) {
   margin-top: 0;
+  margin-bottom: 1rem;
 }
 
-.blog-content a {
+.blog-prose :where(h1, h2, h3, h4) {
   color: var(--foreground);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklch, var(--foreground) 35%, transparent);
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s ease;
+  scroll-margin-top: 120px;
 }
 
-.blog-content a:hover {
-  text-decoration-color: var(--foreground);
+.blog-prose :where(h1, h2) {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.blog-content strong {
+.blog-prose :where(h2) {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.blog-prose :where(h3) {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-prose :where(strong) {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.blog-prose :where(a) {
+  color: var(--foreground);
   font-weight: 500;
-  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
 }
 
-.blog-content blockquote {
-  border-left: 1px solid var(--border);
-  padding-left: 1.5rem;
-  margin: 2.5rem 0;
-  color: var(--muted-foreground);
+.blog-prose :where(a):hover {
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
 }
 
-.blog-content blockquote p:last-child {
-  margin-bottom: 0;
-}
-
-/* Code blocks sit on the site's own surface; only token colours come from the
-   highlighting theme (see prettyCodeOptions) */
-.blog-content pre {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  padding: 1.25rem;
-  margin: 2rem 0;
-  overflow-x: auto;
-  font-size: 0.875rem;
-  line-height: 1.7;
-  letter-spacing: 0;
-}
-
-.blog-content :not(pre) > code {
-  background: var(--muted);
-  padding: 0.1em 0.35em;
-  border-radius: 0.25rem;
-  font-size: 0.875em;
-  letter-spacing: 0;
-  font-family: ui-monospace, 'Cascadia Code', 'Roboto Mono', monospace;
-}
-
-.blog-content img {
-  max-width: 100%;
-  height: auto;
-  margin: 2.5rem 0;
-}
-
-.blog-content ul,
-.blog-content ol {
-  padding-left: 1.25rem;
-  margin-bottom: 1.75rem;
-}
-
-.blog-content ul {
+.blog-prose :where(ul) {
+  margin: 0 0 1rem 1.5rem;
+  padding: 0;
   list-style: disc;
 }
 
-.blog-content ol {
+.blog-prose :where(ol) {
+  margin: 0 0 1rem 1.5rem;
+  padding: 0;
   list-style: decimal;
 }
 
-.blog-content li {
+.blog-prose :where(li) {
   margin-bottom: 0.5rem;
-  padding-left: 0.25rem;
+  padding-left: 0.1rem;
 }
 
-.blog-content li::marker {
+.blog-prose :where(li)::marker {
   color: var(--muted-foreground);
 }
 
-.blog-content hr {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 3.5rem 0;
+.blog-prose :where(blockquote) {
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: var(--muted-foreground);
 }
 
-.blog-content table {
+.blog-prose :where(blockquote p:last-child) {
+  margin-bottom: 0;
+}
+
+.blog-prose :where(code)::before,
+.blog-prose :where(code)::after {
+  content: none;
+}
+
+.blog-prose :where(:not(pre) > code) {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border-radius: 0.25rem;
+  padding: 0.15rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.blog-prose :where(pre) {
+  position: relative;
+  background: #0d1117;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e6edf3;
+  border-radius: 0.5rem;
+  padding: 1rem 1rem 1rem 1.5rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.blog-prose :where(pre code) {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.blog-prose :where(figure[data-rehype-pretty-code-figure]) {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.blog-prose :where(figure[data-rehype-pretty-code-figure] pre) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.blog-prose :where(figure[data-rehype-pretty-code-figure] figcaption) {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.blog-prose :where(img) {
+  border-radius: 0.75rem;
+}
+
+.blog-prose :where(table) {
   width: 100%;
   border-collapse: collapse;
-  margin: 2.5rem 0;
+  margin: 1.5rem 0;
   font-size: 0.9375rem;
 }
 
-.blog-content th,
-.blog-content td {
-  padding: 0.75rem 1rem 0.75rem 0;
-  text-align: left;
+.blog-prose :where(th, td) {
+  padding: 0.6rem 0.75rem 0.6rem 0;
   border-bottom: 1px solid var(--border);
+  text-align: left;
 }
 
-.blog-content th {
-  font-weight: 400;
+.blog-prose :where(th) {
+  font-weight: 500;
   color: var(--muted-foreground);
 }
 
-.blog-content figure {
+.blog-prose :where(hr) {
+  border: 0;
+  border-top: 1px solid var(--border);
   margin: 2.5rem 0;
 }
 
-.blog-content figcaption {
-  margin-top: 0.75rem;
+.blog-prose :where(figure) {
+  margin: 2rem 0;
+}
+
+.blog-prose :where(figcaption) {
+  margin-top: 0.5rem;
+  text-align: center;
   font-size: 0.875rem;
   color: var(--muted-foreground);
 }
 
-/* Typography refinements for handcrafted feel */
-.font-petemoss-text {
-  font-family: var(--font-petemoss), cursive;
-  font-weight: 700;
+.blog-prose .group:hover .opacity-0 {
+  opacity: 1;
+}
+
+/* Code copy button reveal */
+.code-block-group:hover .code-copy-button,
+.code-copy-button:focus-visible {
+  opacity: 1;
+}
+
+/* Components showcase micro-animations */
+@keyframes cs-progress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: var(--cs-to, 100%);
+  }
+}
+
+@keyframes cs-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cs-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cs-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(118px);
+    opacity: 0;
+  }
+}
+
+.cs-progress-animate {
+  animation: cs-progress 5s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+.cs-bar-animate {
+  animation: cs-bar 1.1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.cs-pulse-soft {
+  animation: cs-pulse-soft 1.8s ease-in-out infinite;
+}
+
+.cs-scan-animate {
+  animation: cs-scan 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in-up,
+  .animate-in-up-on-view,
+  .animate-in-up-on-view .blog-list-item,
+  .blog-list-item,
+  .cs-progress-animate,
+  .cs-bar-animate,
+  .cs-pulse-soft,
+  .cs-scan-animate {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }

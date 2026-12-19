@@ -5,7 +5,7 @@ import path from 'path';
  * Prints what the images in public/ are costing the repo.
  *
  * Photographs are committed at full size, so this is the thing that makes the
- * repo growing visible instead of gradual. It only ever warns — a heavy image
+ * repo growing visible instead of gradual. It only ever warns. A heavy image
  * is a judgement call, not a build failure.
  */
 
@@ -38,7 +38,7 @@ console.log(`images: ${files.length} files, ${mb(total)}`);
 
 if (heavy.length > 0) {
     console.log(
-        `\n  ${heavy.length} over ${mb(WARN_BYTES)} — these stay in git history for good:`
+        `\n  ${heavy.length} over ${mb(WARN_BYTES)}; these stay in git history for good:`
     );
     for (const f of heavy.slice(0, 10)) {
         console.log(`    ${mb(f.bytes).padStart(8)}  ${f.path}`);

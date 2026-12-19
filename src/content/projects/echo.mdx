@@ -1,0 +1,35 @@
+---
+title: "Echo"
+description: "A private, local AI companion for Android that connects directly to Ollama on your own network, with no cloud dependency and no accounts."
+startDate: "2026-04-15"
+technologies: ["Kotlin", "Jetpack Compose", "Android", "Room", "Ollama", "Ktor", "Material 3"]
+featured: 4
+status: "active"
+github: "https://github.com/Udhay-Adithya/echo"
+---
+
+## Overview
+Echo is a private, local AI companion for Android. It connects directly to an Ollama instance on your own network, so conversations, models and settings stay with you. There is no cloud dependency, no telemetry and no account to create.
+
+## Key features
+- **Local-first architecture**: talks directly to local Ollama instances over the network, so prompts and responses never leave your infrastructure.
+- **Privacy by default**: no accounts, no telemetry and no cloud relay.
+- **Dynamic configuration**: choose your server endpoint and add custom request headers.
+- **Material 3 interface**: adaptive Jetpack Compose UI with system dark mode and AMOLED themes.
+- **Model management**: switch between local models and inspect model metadata, capabilities and running state.
+- **Personalization**: persistent user profiles and system instructions to tailor responses.
+
+## Technical stack
+- **Language**: Kotlin
+- **UI**: Jetpack Compose with Material 3
+- **Concurrency**: Kotlin Coroutines and Flow
+- **Dependency injection**: Koin
+- **Persistence**: Room with Kotlin Serialization
+- **Navigation**: Navigation 3
+- **Networking**: Ollama-Kotlin, built on Ktor
+
+## Getting started
+Set `OLLAMA_HOST=0.0.0.0` on the host machine so the Android device can reach Ollama on the same local network, then point Echo at the server from **Settings > Connection Settings**. Host URL and custom headers can be changed at any time.
+
+## Status
+Echo is open source under the MIT license and supports Android 15 or newer.

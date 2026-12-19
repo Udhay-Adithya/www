@@ -1,23 +1,31 @@
-import Intro from "@/components/homepage/intro";
-import LinkButtons from "@/components/homepage/link-buttons";
-import JsonLd from "@/components/seo/json-ld";
-import { pageMetadata } from "@/lib/seo";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
-import { profilePageJsonLd } from "@/lib/structured-data";
+import Blog from '@/components/landing/Blog';
+import Experience from '@/components/landing/Experience';
+import Hero from '@/components/landing/Hero';
+import Projects from '@/components/landing/Projects';
+import JsonLd from '@/components/seo/json-ld';
+import { pageMetadata } from '@/lib/seo';
+import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/site';
+import { profilePageJsonLd } from '@/lib/structured-data';
+
+export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-  path: "/",
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  absoluteTitle: true,
+    path: '/',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    absoluteTitle: true,
 });
 
 export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col items-start justify-center px-4 py-12 bg-background text-foreground">
-      <JsonLd data={profilePageJsonLd()} />
-      <Intro />
-      <LinkButtons />
-    </main>
-  );
+    return (
+        <main>
+            <JsonLd data={profilePageJsonLd()} />
+            <div className="space-y-10 pt-8 pb-16">
+                <Hero />
+                <Experience />
+                <Projects />
+                <Blog />
+            </div>
+        </main>
+    );
 }

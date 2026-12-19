@@ -19,7 +19,7 @@ const POV_DIR = path.join(process.cwd(), 'public/images/pov');
 const CAPTIONS = path.join(process.cwd(), 'src/content/pov-captions.json');
 const EXTENSIONS = /\.(jpe?g|png|webp|avif)$/i;
 
-/** Optional { "filename.jpg": "a caption" } — absent is fine */
+/** Optional { "filename.jpg": "a caption" }; absent is fine */
 function readCaptions(): Record<string, string> {
     try {
         return JSON.parse(fs.readFileSync(CAPTIONS, 'utf8'));
@@ -45,7 +45,10 @@ export async function getPhotos(): Promise<Photo[]> {
             const full = path.join(POV_DIR, file);
 
             try {
-                const { width, height } = await sharp(full).metadata();
+                // Read once and work from memory so Node never has to garbage
+                // collect an open FileHandle while sharp/exifr are still using it
+                const buffer = await fs.promises.readFile(full);
+                const { width, height } = await sharp(buffer).metadata();
                 if (!width || !height) return null;
 
                 const stat = fs.statSync(full);
@@ -53,7 +56,7 @@ export async function getPhotos(): Promise<Photo[]> {
                 // Only the one tag, so a large raw file isn't parsed in full
                 let takenAt = stat.mtime;
                 try {
-                    const exif = await exifr.parse(full, ['DateTimeOriginal']);
+                    const exif = await exifr.parse(buffer, ['DateTimeOriginal']);
                     if (exif?.DateTimeOriginal instanceof Date) {
                         takenAt = exif.DateTimeOriginal;
                     }
@@ -61,7 +64,7 @@ export async function getPhotos(): Promise<Photo[]> {
                     // No exif, or a format that carries none
                 }
 
-                const blur = await sharp(full)
+                const blur = await sharp(buffer)
                     .resize(12, 12, { fit: 'inside' })
                     .webp({ quality: 40 })
                     .toBuffer();

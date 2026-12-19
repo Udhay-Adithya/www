@@ -6,7 +6,7 @@ import sharp from 'sharp';
  * Shrinks photographs in public/images/pov to something a browser should be
  * asked to download.
  *
- * Rewrites in place, so run it before committing new shots — once a full size
+ * Rewrites in place, so run it before committing new shots. Once a full size
  * original is in a commit, git keeps it whether or not the file shrinks later.
  *
  * Idempotent: a file already within the limits is left alone, so it is safe to
@@ -80,6 +80,6 @@ for (const file of files) {
 }
 
 console.log(
-    `\n${touched} of ${files.length} rewritten — ${mb(before)} -> ${mb(after)}` +
+    `\n${touched} of ${files.length} rewritten: ${mb(before)} -> ${mb(after)}` +
     ` (${Math.round((1 - after / before) * 100)}% smaller)`
 );

@@ -1,0 +1,30 @@
+---
+title: "Chef.ai"
+description: "Recipe recommendation backend that returns recipes you can actually cook with your pantry, with default-deny diet and allergen safety."
+startDate: "2026-05-18"
+technologies: ["Python", "FastAPI", "Qdrant", "ModernBERT", "Modal", "ONNX", "Hugging Face"]
+featured: 3
+status: "active"
+github: "https://github.com/Udhay-Adithya/chefai-backend"
+---
+
+## Overview
+Chef.ai is a recipe recommendation backend for real pantry constraints. It takes the ingredients you have and returns recipes you can actually cook, ranked by how much of each recipe your pantry covers instead of by how similar the recipe reads to a search query. Diet and allergen checks are default-deny, so a recipe is only returned when it can be verified safe.
+
+## How the search works
+1. Pantry ingredients are normalised onto a canonical vocabulary.
+2. Candidates are retrieved from Qdrant using Reciprocal Rank Fusion over three branches: canonical ingredient names, full recipe text and dense semantic embeddings. Hard constraints are applied on each branch so the candidate budget is spent only on recipes that can be returned.
+3. Diet and allergen constraints are re-checked on the retrieved payloads.
+4. Recipes are scored on coverage, substitutions, missing ingredients, pantry usage, equipment, budget and cooking time.
+5. The top candidates are reranked with a fine-tuned 150M-parameter ModernBERT ONNX cross-encoder.
+6. The final ranking blends the domain score with normalised retrieval and rerank scores.
+
+## Model and evaluation
+- Fine-tuned `cross-encoder/ettin-reranker-150m-v1` into `chefai-pantry-reranker-150m` on 260K synthetic pantry-feasibility pairs using Modal.
+- Published the ONNX weights on [Hugging Face](https://huggingface.co/Udhay-Adithya/chefai-pantry-reranker-150m).
+- Top-1 makeable accuracy improved from 92.2% to 99.917% on the validation set, with Spearman rising from 0.82196 to 0.92382.
+- End-to-end makeable@10 improved by 10.6% over an off-the-shelf MS MARCO reranker.
+
+## Safety and ingestion
+- Diet and allergen tags are default-deny, and unknown ingredients are never treated as safe.
+- Ingestion is incremental and idempotent, keyed by publisher id, canonical URL or content hash. Content fingerprints let unchanged recipes skip re-embedding.
