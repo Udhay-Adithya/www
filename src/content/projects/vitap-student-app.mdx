@@ -1,13 +1,15 @@
 ---
 title: "VIT-AP Student App"
-description: "An offline-first app for the VIT-AP university portal"
+description: "An offline-first student app used by 20,000+ students, with 13,000+ daily active users, for attendance, timetables, grades, exams and academic notifications."
 image: "/images/projects/preview.png"
-startDate: "2024-06-01"
-technologies: ["Dart", "Flutter", "Riverpod", "Rust", "flutter_rust_bridge", "FFI", "ObjectBox", "MVVM Architecture", "Python"]
+startDate: "2023-09-01"
+technologies: ["Flutter", "Dart", "Riverpod", "Rust", "FFI", "ObjectBox", "MVVM", "Firebase"]
+featured: 1
+status: "active"
 github: "https://github.com/VITAP-Student-Project/vitap_student_app"
 ---
 
-This is the project I have spent the longest on, and the only one that started because something I depended on stopped working.
+Built and maintain an open-source, offline-first student app used by 20,000+ users, including 13,000+ daily active users, for attendance, timetables, grades, exams, and academic notifications. This is the project I have spent the longest on, and the only one that started because something I depended on stopped working.
 
 ## the portal
 
@@ -82,4 +84,5 @@ The repository has crossed a hundred stars on GitHub, which still feels like a l
 - **Feature based MVVM**, one folder per feature rather than one folder per layer
 - **ObjectBox** for local storage, so the app opens straight into your data and works without a connection
 - **Rust** for the portal client, compiled in and called over **FFI** through `flutter_rust_bridge`
+- **Firebase Analytics** instrumented across 15+ screens and events, plus automated class, exam and announcement reminders
 - **Python and FastAPI** for the original backend, still around as the [VTOP API](/projects/vitap-vtop-api)

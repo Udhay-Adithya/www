@@ -1,14 +1,21 @@
 ---
 title: "VIT-AP VTOP API"
-description: "A modular FastAPI service that exposes structured academic data from VTOP via custom scraping library with containerized deployment"
-startDate: "2023-09-01"
-endDate: "2024-01-20"
-technologies: ["Python", "FastAPI", "Pydantic", "Beautiful Soup", "REST API", "Docker", "Google Cloud"]
+description: "A modular FastAPI service that extracts and normalizes VTOP data, with an MCP server so AI assistants and agent tools can access college data through the API."
+startDate: "2024-01-01"
+technologies: ["Python", "FastAPI", "Pydantic", "Beautiful Soup", "MCP", "REST API", "Docker", "Google Cloud"]
+featured: 2
+status: "active"
 github: "https://github.com/Udhay-Adithya/vit_ap_vtop_api"
 ---
 
 ## Overview
-A robust and scalable FastAPI service designed to extract, structure, and expose academic data from VIT-AP's VTOP system. The service provides a clean REST API interface for accessing academic information with strict data validation and consistent response formatting.
+A robust and scalable FastAPI service designed to extract, structure, and expose academic data from VIT-AP's VTOP system despite inconsistent upstream HTML and response structures. The service provides a clean REST API interface for accessing academic information with strict data validation and consistent response formatting.
+
+## MCP server
+Added an MCP server so AI assistants and agent tools can access college data through the API, along with a reusable Python client for sessions, authentication, and parsing.
+
+## Validation
+Applied Pydantic validation across 33+ academic modules to keep API responses consistent and reliable.
 
 ## Key Features
 - **Modular API Design**: Clean, organized endpoints for different academic modules

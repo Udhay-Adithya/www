@@ -46,6 +46,11 @@ export function getAllWork(): WorkMeta[] {
 
 export function getAllProjects(): ProjectMeta[] {
     return readMeta<ProjectMeta>(PROJECTS_PATH, (file) => file.replace(/\.mdx$/, '')).sort(
-        (a, b) => byDateDesc(a.startDate, b.startDate)
+        (a, b) => {
+            const featuredA = a.featured ?? Number.MAX_SAFE_INTEGER;
+            const featuredB = b.featured ?? Number.MAX_SAFE_INTEGER;
+            if (featuredA !== featuredB) return featuredA - featuredB;
+            return byDateDesc(a.startDate, b.startDate);
+        }
     );
 }

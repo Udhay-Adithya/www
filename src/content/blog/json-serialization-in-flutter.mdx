@@ -23,7 +23,7 @@ That is the path I went through. Writing it down mostly to have it in one place.
 
 **Serialization** is converting a Dart object into a format that can be stored or transmitted, in our case, a JSON string or a `Map<String, dynamic>`.
 
-**Deserialization** is the reverse — taking a JSON string or map and converting it into a Dart object.
+**Deserialization** is the reverse: taking a JSON string or map and converting it into a Dart object.
 
 In Flutter projects, these two operations are often referred to together as "JSON serialization," which is slightly imprecise but universally understood.
 
@@ -130,7 +130,7 @@ Null safety handles this, but it requires being intentional:
 class UserProfile {
   final String id;
   final String name;
-  final String? bio;           // nullable — might not exist
+  final String? bio;           // nullable, might not exist
   final String? avatarUrl;     // nullable
   final DateTime? lastSeen;    // nullable
 

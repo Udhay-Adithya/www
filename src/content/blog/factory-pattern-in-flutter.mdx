@@ -29,7 +29,7 @@ void main() {
   final user1 = UserProfile('Arjun', 22);
   final user2 = UserProfile('Arjun', 22);
 
-  print(user1 == user2); // false — two different objects in memory
+  print(user1 == user2); // false: two different objects in memory
 }
 ```
 
@@ -156,7 +156,7 @@ void main() {
   final db1 = DatabaseService();
   final db2 = DatabaseService();
 
-  print(db1 == db2); // true — same instance
+  print(db1 == db2); // true: same instance
 }
 ```
 
@@ -262,7 +262,7 @@ void main() {
   final icon1 = IconAsset('home');
   final icon2 = IconAsset('home');
 
-  print(icon1 == icon2);  // true — retrieved from cache
+  print(icon1 == icon2);  // true: retrieved from cache
   print(icon1.path);      // assets/icons/home.svg
 }
 ```

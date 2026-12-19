@@ -1,13 +1,12 @@
-import { format } from 'date-fns';
-import { getAllWork } from '@/lib/server/content-index';
-import SectionHeader from '@/components/common/section-header';
-import ListRow from '@/components/common/list-row';
+import Container from '@/components/common/Container';
+import PageDescription from '@/components/common/PageDescription';
+import ExperienceFullList from '@/components/experience/ExperienceFullList';
 import JsonLd from '@/components/seo/json-ld';
+import { experiences } from '@/config/Experience';
 import { pageMetadata } from '@/lib/seo';
 import { collectionPageJsonLd } from '@/lib/structured-data';
 
-const DESCRIPTION =
-    'Work experience and roles held by Udhay Adithya, including Flutter development and mobile app engineering.';
+const DESCRIPTION = 'the path to the person i want to be';
 
 export const metadata = pageMetadata({
     path: '/work',
@@ -15,68 +14,33 @@ export const metadata = pageMetadata({
     description: DESCRIPTION,
 });
 
-export default function WorkListPage() {
-    const workExperiences = getAllWork();
-
+export default function WorkPage() {
     return (
-        <div className="flex-1 container-wide py-16">
+        <main>
             <JsonLd
                 data={collectionPageJsonLd({
                     path: '/work',
                     name: 'Work',
                     description: DESCRIPTION,
-                    items: workExperiences.map((work) => ({
-                        name: `${work.role} at ${work.company}`,
-                        path: `/work/${work.slug}`,
-                    })),
+                    items: experiences
+                        .filter((experience) => experience.slug)
+                        .map((experience) => ({
+                            name: `${experience.position} at ${experience.company}`,
+                            path: `/work/${experience.slug}`,
+                        })),
                 })}
             />
-            <div className="md:flex">
-                <div className="md:w-1/3 md:pt-56">
-                    <SectionHeader
-                        title="work"
-                        primaryText="the path"
-                        secondaryText="to the person i want to be"
-                    />
-                </div>
-
-                <div className="md:flex-1">
-                    {workExperiences.map((work) => {
-                        // Format date range
-                        let dateRange = '';
-                        try {
-                            if (work.startDate) {
-                                const startDate = new Date(work.startDate);
-                                const startFormatted = !isNaN(startDate.getTime())
-                                    ? format(startDate, 'MMM yyyy')
-                                    : work.startDate;
-
-                                const endDate = work.endDate
-                                    ? new Date(work.endDate)
-                                    : null;
-
-                                const endFormatted = endDate && !isNaN(endDate.getTime())
-                                    ? format(endDate, 'MMM yyyy')
-                                    : work.endDate || 'Present';
-
-                                dateRange = `${startFormatted} — ${endFormatted}`;
-                            }
-                        } catch (error) {
-                            console.error("Error formatting date range:", error);
-                            dateRange = `${work.startDate || ''} — ${work.endDate || 'Present'}`;
-                        }
-
-                        return (
-                            <ListRow
-                                key={work.slug}
-                                href={`/work/${work.slug}`}
-                                label={work.company.toLowerCase()}
-                                meta={dateRange}
-                            />
-                        );
-                    })}
-                </div>
-            </div>
-        </div>
+            <Container>
+                <section className="space-y-4 pt-8">
+                    <div className="animate-in-up pb-8">
+                        <h1 className="text-2xl font-bold">Work Experience</h1>
+                        <PageDescription primary="the path">
+                            to the person i want to be
+                        </PageDescription>
+                    </div>
+                    <ExperienceFullList experiences={experiences} />
+                </section>
+            </Container>
+        </main>
     );
 }

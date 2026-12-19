@@ -8,8 +8,7 @@ type MdxImageProps = {
     title?: string;
 };
 
-// The reading column is 620px and code/media break out to 780px past 1100px
-const SIZES = '(min-width: 1100px) 780px, (min-width: 768px) 620px, 100vw';
+const SIZES = '(min-width: 1100px) 896px, (min-width: 768px) 768px, 100vw';
 
 /**
  * Renders markdown images through next/image with real dimensions read off
@@ -28,11 +27,11 @@ export default async function MdxImage({ src, alt = '', title }: MdxImageProps) 
             width={meta.width}
             height={meta.height}
             sizes={SIZES}
-            className="h-auto w-full"
+            className="h-auto w-full rounded-lg"
         />
     ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} className="h-auto w-full" />
+        <img src={src} alt={alt} className="h-auto w-full rounded-lg" />
     );
 
     if (!title) return image;
@@ -40,7 +39,9 @@ export default async function MdxImage({ src, alt = '', title }: MdxImageProps) 
     return (
         <figure>
             {image}
-            <figcaption>{title}</figcaption>
+            <figcaption className="mt-2 text-center text-sm text-muted-foreground">
+                {title}
+            </figcaption>
         </figure>
     );
 }

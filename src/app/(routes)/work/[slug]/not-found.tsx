@@ -1,16 +1,11 @@
-import ArticleHeader from '@/components/common/article-header';
+import NotFoundMessage from '@/components/ui/not-found';
 
 export default function NotFound() {
     return (
-        <main className="flex-1 container-wide py-16">
-            <ArticleHeader
-                backHref="/work"
-                backLabel="work"
-                title="nothing here"
-            />
-            <div className="article-column mt-24 text-muted-foreground">
-                the work experience you&rsquo;re looking for doesn&rsquo;t exist or was moved.
-            </div>
-        </main>
+        <NotFoundMessage
+            backHref="/work"
+            backLabel="Back to Work"
+            message="The work experience you're looking for doesn't exist or was moved."
+        />
     );
 }

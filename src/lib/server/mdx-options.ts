@@ -13,10 +13,10 @@ type MdxOptions = NonNullable<Parameters<typeof compileMDX>[0]['options']>;
 
 // Shared across blog, work and project content so the three render identically.
 // keepBackground is off so the theme's own surface colour doesn't get inlined
-// onto the <pre>; the block picks up the site palette from .blog-content
-// instead, and only the token colours come from the theme. github's dimmed
-// palette is the desaturated one, which sits better on a neutral page than
-// the full strength version.
+// onto the <pre>; the block gets its surface from the .prose styles instead
+// and only the token colours come from the theme. github's dimmed palette is
+// the desaturated one, which sits better on a neutral page than the full
+// strength version.
 const prettyCodeOptions = {
     theme: 'github-dark-dimmed',
     keepBackground: false,
@@ -42,7 +42,7 @@ export const mdxOptions: MdxOptions = {
  * What a post can use.
  *
  * Lowercase keys replace the html mdx already produces. Capitalised keys are
- * available to posts as tags with no import — mdx resolves an unknown
+ * available to posts as tags with no import. mdx resolves an unknown
  * capitalised tag against this map, which is how a post gets a react component
  * without the bundler compiling the mdx.
  */

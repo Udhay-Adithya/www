@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const work = getAllWork();
     const projects = getAllProjects();
 
-    // The blog index changes whenever a post is added or updated.
     const latestBlogDate = blogs
         .map((blog) => isoDate(blog.updatedDate ?? blog.date))
         .filter((date): date is string => Boolean(date))

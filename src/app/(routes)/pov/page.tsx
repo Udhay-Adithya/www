@@ -1,15 +1,17 @@
-import SectionHeader from '@/components/common/section-header';
+import Container from '@/components/common/Container';
+import PageDescription from '@/components/common/PageDescription';
 import PhotoGrid from '@/components/pov/photo-grid';
 import JsonLd from '@/components/seo/json-ld';
+import { Separator } from '@/components/ui/separator';
 import { getPhotos } from '@/lib/server/pov';
 import { pageMetadata } from '@/lib/seo';
 import { imageGalleryJsonLd } from '@/lib/structured-data';
 
-const DESCRIPTION = 'Photographs by Udhay Adithya — the world the way I saw it.';
+const DESCRIPTION = 'The world the way I saw it.';
 
 export const metadata = pageMetadata({
     path: '/pov',
-    title: 'POV',
+    title: 'Pov',
     description: DESCRIPTION,
 });
 
@@ -17,28 +19,32 @@ export default async function PovPage() {
     const photos = await getPhotos();
 
     return (
-        <div className="flex-1 container-wide py-16">
+        <main>
             <JsonLd
                 data={imageGalleryJsonLd({
                     path: '/pov',
-                    name: 'POV',
+                    name: 'Pov',
                     description: DESCRIPTION,
                     images: photos.map((photo) => photo.src),
                 })}
             />
-            <div className="md:flex">
-                <div className="md:w-1/3 md:pt-56">
-                    <SectionHeader
-                        title="pov"
-                        primaryText="the world"
-                        secondaryText="the way i saw it"
-                    />
-                </div>
-
-                <div className="md:flex-1">
-                    <PhotoGrid photos={photos} />
-                </div>
-            </div>
-        </div>
+            <Container>
+                <section className="space-y-4 pt-8 pb-16">
+                    <div className="animate-in-up pb-8">
+                        <h1 className="text-2xl font-bold tracking-tight">Pov</h1>
+                        <PageDescription primary="The world">
+                            the way I saw it.
+                        </PageDescription>
+                    </div>
+                    <Separator className="animate-in-up" style={{ animationDelay: '0.05s' }} />
+                    <div
+                        className="animate-in-up"
+                        style={{ animationDelay: '0.1s' }}
+                    >
+                        <PhotoGrid photos={photos} />
+                    </div>
+                </section>
+            </Container>
+        </main>
     );
 }

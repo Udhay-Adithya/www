@@ -50,7 +50,7 @@ export function GET() {
         .join('\n');
 
     const elsewhereLines = SOCIAL_LINKS.map(
-        (link) => `- [${markdownLabel(link.label)}](${link.href})`
+        (link) => `- [${markdownLabel(link.label)}](${link.href})`,
     ).join('\n');
 
     const body = `# ${SITE_NAME}
@@ -59,15 +59,15 @@ export function GET() {
 
 Base URL: ${SITE_URL}/
 
-${SITE_NAME} is a Flutter developer and designer. This site collects his writing, work experience, projects and photography.
+${SITE_NAME} is a Flutter developer and designer who builds mobile apps. This site collects his writing, work experience, projects and photography.
 
 ## Pages
 
 - [Home](${absoluteUrl('/')}): Profile and links.
-- [Blog](${absoluteUrl('/blog')}): Articles on Flutter, Dart, architecture and open source.
-- [Work](${absoluteUrl('/work')}): Work experience.
-- [Projects](${absoluteUrl('/projects')}): Projects and open-source work.
-- [POV](${absoluteUrl('/pov')}): Photography.
+- [Blog](${absoluteUrl('/blog')}): thoughts worth sharing. Articles on Flutter, Dart, architecture, design and open source.
+- [Work](${absoluteUrl('/work')}): the path to the person i want to be. Work experience and roles.
+- [Projects](${absoluteUrl('/projects')}): building solutions that matter. Projects and open-source work.
+- [Pov](${absoluteUrl('/pov')}): The world the way I saw it. Photography.
 
 ## Blog
 
@@ -88,7 +88,8 @@ ${elsewhereLines}
 
     return new Response(body, {
         headers: {
-            'Content-Type': 'text/markdown; charset=utf-8',
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Content-Disposition': 'inline',
             'Cache-Control':
                 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
         },

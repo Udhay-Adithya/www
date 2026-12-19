@@ -1,21 +1,25 @@
+import Container from '@/components/common/Container';
+
 export default function Loading() {
     return (
-        <div className="flex-1 container-wide py-16 animate-pulse">
-            <div className="md:flex">
-                <div className="md:w-1/3 md:pt-56">
-                    <div className="h-9 w-40 bg-muted rounded mb-3" />
-                    <div className="h-4 w-56 bg-muted rounded" />
-                </div>
-                <div className="md:flex-1">
-                    {Array.from({ length: 6 }).map((_, i) => (
-                        <div key={i} className="flex items-center py-4 md:py-5">
-                            <div className="h-5 w-40 bg-muted rounded" />
-                            <div className="flex-1 mx-4 border-t border-border" />
-                            <div className="h-4 w-24 bg-muted rounded" />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
+        <main>
+            <Container>
+                <section className="animate-pulse space-y-8 pt-8">
+                    <div className="space-y-2 pb-8">
+                        <div className="bg-muted h-7 w-36 rounded" />
+                        <div className="bg-muted h-4 w-72 rounded" />
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        {Array.from({ length: 4 }).map((_, index) => (
+                            <div key={index} className="space-y-3 rounded-xl border p-2">
+                                <div className="bg-muted aspect-video w-full rounded-lg" />
+                                <div className="bg-muted h-4 w-2/3 rounded" />
+                                <div className="bg-muted h-3 w-full rounded" />
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            </Container>
+        </main>
     );
 }
