@@ -104,7 +104,7 @@ export default async function BlogDetailPage({ params }: Props) {
         .slice(0, 3)
         .map((item) => ({
             ...item.post,
-            slug: item.post.slug ?? item.post.id ?? '',
+            slug: item.post.slug ?? '',
         }));
 
     return (

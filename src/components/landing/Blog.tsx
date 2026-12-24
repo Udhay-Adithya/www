@@ -18,7 +18,7 @@ export default function Blog() {
                 <div className="blog-list animate-in-up-on-view flex flex-col">
                     {posts.map((post, index) => (
                         <BlogListItem
-                            key={post.slug ?? post.id}
+                            key={post.slug}
                             post={post}
                             showTags={false}
                             index={index}

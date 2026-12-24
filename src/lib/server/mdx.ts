@@ -9,28 +9,12 @@ import type React from 'react';
 const BLOG_PATH = path.join(process.cwd(), 'src/content/blog');
 
 export async function getBlogBySlug(slug: string): Promise<{ content: React.ReactNode; frontmatter: BlogMeta; slug: string; rawContent: string } | null> {
-    // First, try to find by ID in frontmatter
-    const files = fs.readdirSync(BLOG_PATH);
-    let targetFile: string | null = null;
+    const filePath = path.join(BLOG_PATH, `${slug}.mdx`);
 
-    for (const file of files) {
-        if (!file.endsWith('.mdx')) continue;
-
-        const raw = fs.readFileSync(path.join(BLOG_PATH, file), 'utf8');
-        const { data } = matter(raw);
-
-        // Check if the slug matches either the ID or the filename
-        if (data.id === slug || file.replace(/\.mdx$/, '') === slug) {
-            targetFile = file;
-            break;
-        }
-    }
-
-    if (!targetFile) {
+    if (!fs.existsSync(filePath)) {
         return null;
     }
 
-    const filePath = path.join(BLOG_PATH, targetFile);
     const source = fs.readFileSync(filePath, 'utf8');
     const { content: rawContentWithoutFrontmatter } = matter(source);
 

@@ -32,10 +32,9 @@ function byDateDesc(a?: string, b?: string) {
 }
 
 export function getAllBlogs(): BlogMeta[] {
-    return readMeta<BlogMeta>(BLOG_PATH, (file, data) =>
-        // Use ID if available, otherwise fallback to filename
-        data.id || file.replace(/\.mdx$/, '')
-    ).sort((a, b) => byDateDesc(a.date, b.date));
+    return readMeta<BlogMeta>(BLOG_PATH, (file) => file.replace(/\.mdx$/, '')).sort(
+        (a, b) => byDateDesc(a.date, b.date)
+    );
 }
 
 export function getAllWork(): WorkMeta[] {

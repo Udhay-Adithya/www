@@ -3,7 +3,7 @@ export type BlogMeta = {
     date: string;
     /** Set this when a post is materially updated; defaults to `date`. */
     updatedDate?: string;
-    id?: string; // 6-character alphanumeric identifier
+    id?: string; // legacy 6-character identifier, used only for redirecting old URLs
     slug?: string;
     description?: string;
     image?: string;
