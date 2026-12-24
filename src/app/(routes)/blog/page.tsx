@@ -20,7 +20,7 @@ export default function BlogPage() {
         .filter((blog) => blog.title)
         .map((blog) => ({
             ...blog,
-            slug: blog.slug ?? blog.id ?? '',
+            slug: blog.slug ?? '',
             tags: normalizeTags(blog.tags),
         }));
 

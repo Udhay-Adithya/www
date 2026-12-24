@@ -60,7 +60,7 @@ against that map.
 
 ```yaml
 ---
-id: "FT4C3Y"          # optional 6-char id, used as the url if set
+id: "FT4C3Y"          # optional legacy 6-char id, used only to redirect old URLs
 title: "Factory constructors in Dart"
 date: "2026-03-06"    # published date, ISO YYYY-MM-DD
 updatedDate: "2026-03-10" # optional, only when the post is materially revised
@@ -69,6 +69,10 @@ tags: ["Dart"]         # optional
 image: "/cover.png"    # optional; falls back to /images/blog/<slug>.png
 ---
 ```
+
+The file name is the slug, so `src/content/blog/my-post.mdx` is served at
+`/blog/my-post`. Use lowercase words separated by hyphens. Old ID-based URLs
+(`/blog/FL3RN2`) redirect to the descriptive slug.
 
 Page metadata, canonical URLs, Open Graph tags, JSON-LD, the sitemap,
 RSS feed and `llms.txt` are generated from the frontmatter and the

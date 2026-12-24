@@ -58,7 +58,7 @@ Text('pineapple', style: Theme.of(context).textTheme.titleLarge)
 
 `MaterialApp` puts a theme above everything, `Theme.of` walks up the tree until it finds one, and the convention is that there will always be one up there to find. You configure it once at the root and the whole app inherits.
 
-This is the [DRY argument](/blog/DR7Y2M) arriving from the other direction. There, the point was that your title style is one fact and deserves one home. Here the point is that the framework already picked the home, so that is one less thing to decide.
+This is the [DRY argument](/blog/the-dry-principle-in-flutter) arriving from the other direction. There, the point was that your title style is one fact and deserves one home. Here the point is that the framework already picked the home, so that is one less thing to decide.
 
 ### the cost is the exception
 
@@ -74,7 +74,7 @@ All of that is the framework's set, which you mostly inherit and obey. The part 
 
 A codebase carries dozens of decisions that only matter in that they get made the same way every time. Where feature code lives. Whether a file is named for the widget or the feature. One state management choice instead of three. Which layer is allowed to know that http exists. None of these have a correct answer. They have a cheap answer, which is any answer, applied everywhere.
 
-I moved the VIT-AP app to [feature first folders](/blog/KS3P9D) for a different reason, but it is a convention in this sense too. The value is not that feature first is right. It is that once it is the rule, nobody has to work out where a file goes ever again.
+I moved the VIT-AP app to [feature first folders](/blog/the-kiss-principle-in-flutter) for a different reason, but it is a convention in this sense too. The value is not that feature first is right. It is that once it is the rule, nobody has to work out where a file goes ever again.
 
 The version of this that a machine can hold for you is the lint file.
 

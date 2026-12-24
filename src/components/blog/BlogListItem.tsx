@@ -40,7 +40,7 @@ export default function BlogListItem({
     showTags?: boolean;
     index?: number;
 }) {
-    const slug = post.slug ?? post.id ?? '';
+    const slug = post.slug ?? '';
     const tags = normalizeTags(post.tags);
     const date = formatDate(post.date);
     const cover = blogCoverSrc(slug, post.image);

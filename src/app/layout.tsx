@@ -119,7 +119,7 @@ export default function RootLayout({
     const searchPosts = getAllBlogs()
         .filter((blog) => blog.title)
         .map((blog) => ({
-            slug: blog.slug ?? blog.id ?? '',
+            slug: blog.slug ?? '',
             title: blog.title,
             description: blog.description,
             tags: normalizeTags(blog.tags),
